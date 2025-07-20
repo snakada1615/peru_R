@@ -19,9 +19,15 @@ library(expss)      # for creating tables with Haven labeled data
 library(xlsx)       # for exporting to excel
 library(naniar)     # to use replace_with_na function
 library(here)       # to get R project path
+library(fs)         # for file path manipulation
 
 #path for R project
 here()
+dataRoot <- here("..", "..", "2012") %>%
+  path_abs() %>%
+  trimws()
+
+source(here(paste0("myTools.R")))
 
 # path for this chapter. This is also where the data is stored
 chap <- "Chap11_NT"
@@ -29,19 +35,19 @@ chap <- "Chap11_NT"
 # select your survey
 
 # KR Files
-KRdatafile <- "/Users/snakada/Library/CloudStorage/GoogleDrive-snakada@g.ecc.u-tokyo.ac.jp/マイドライブ/Peru_work/peru_DHS/2012/PEKR6IDT/PEKR6IFL.DTA"
+KRdatafile <- "/PEKR6IDT/PEKR6IFL.DTA"
 
 # PR Files
-PRdatafile <- "/Users/snakada/Library/CloudStorage/GoogleDrive-snakada@g.ecc.u-tokyo.ac.jp/マイドライブ/Peru_work/peru_DHS/2012/PEPR6IDT/PEPR6IFL.DTA"
+PRdatafile <- "/PEPR6IDT/PEPR6IFL.DTA"
 
 # IR Files
-IRdatafile <- "/Users/snakada/Library/CloudStorage/GoogleDrive-snakada@g.ecc.u-tokyo.ac.jp/マイドライブ/Peru_work/peru_DHS/2012/PEIR6IDT/PEIR6IFL.DTA"
+IRdatafile <- "/PEIR6IDT/PEIR6IFL.DTA"
 
 # MR Files
 MRdatafile <- "usePR"
 
 # HR Files
-HRdatafile <- "/Users/snakada/Library/CloudStorage/GoogleDrive-snakada@g.ecc.u-tokyo.ac.jp/マイドライブ/Peru_work/peru_DHS/2012/PEHR6IDT/PEHR6IFL.DTA"
+HRdatafile <- "/PEHR6IDT/PEHR6IFL.DTA"
 
 # ****************************
 
@@ -50,15 +56,29 @@ HRdatafile <- "/Users/snakada/Library/CloudStorage/GoogleDrive-snakada@g.ecc.u-t
 # Note: For the NT_MICRO do file, you need to merge the KR with the HR file. 
 # The merge will be performed before running any of the do files below. 
 #open HR file
-HRdata <-  read_dta(here(chap,HRdatafile))
+
+# ファイルのパスとして結合
+HRdata <-  read_dta(paste0(dataRoot, HRdatafile))
+
 # rename IDs
 HRdata <- HRdata %>%
   mutate(v001=hv001) %>%
   mutate(v002=hv002) 
-# keep relevant vars
-HRtemp =subset(HRdata, select=c(v001, v002, hv234a))
+
+# 対象の列名
+vars_to_keep <- c("v001", "v002", "hv234a")
+# 存在する列だけ抽出
+existing_vars <- vars_to_keep[vars_to_keep %in% names(HRdata)]
+# 存在しない列をNAで作成
+missing_vars <- setdiff(vars_to_keep, existing_vars)
+for (var in missing_vars) {
+  HRdata[[var]] <- NA  # NAを代入（必要ならどのNAかも指定可能：NA_character_など）
+}
+# 順序を保って選択
+HRtemp <- HRdata[, vars_to_keep]
+
 # * open IR dataset
-KRdata <-  read_dta(here(chap,KRdatafile))
+KRdata <-  read_dta(paste0(dataRoot,KRdatafile))
 #perform merge
 KRdata <- merge(KRdata,HRtemp,by=c("v001", "v002"))
 rm(HRtemp)
@@ -87,6 +107,11 @@ source(here(paste0(chap,"/NT_BF_INIT.R")))
 #source(here(paste0(chap,"/NT_BF_MED.do"))) 
 # Purpose: 	Code breastfeeding indicators
 
+# *******************************************************************************************************************************
+stop('まずはここで一旦中断')
+# *******************************************************************************************************************************
+
+
 #############
 # Note: The following files select for the youngest child under 2 years living with the mother. 
 # Therefore a subset of the KR file (KRiycf)  will be produced to select for these children. 
@@ -103,6 +128,8 @@ KRiycf <- KRdata %>%
 source(here(paste0(chap,"/NT_IYCF.R")))
 # Purpose: 			Code to compute infant and child feeding indicators
 # 
+
+
 source(here(paste0(chap,"/NT_tables_KR.R")))
 # Purpose: 	Produce tables for indicators computed from KR file. This includes the KRiycf data. 
 

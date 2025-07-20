@@ -65,13 +65,40 @@ KRdata <- KRdata %>%
   set_variable_labels(nt_bf_start_1day = "Started breastfeeding within one day of birth - last-born in the past 2 years")
 
 # //Given prelacteal feed
-KRdata <- KRdata %>%
-  mutate(nt_bf_prelac =
-           case_when(
-             (midx==1 & age<24) & m4 %in% c(93,95) & m55==1  ~ 1 ,
-             (midx==1 & age<24)  ~ 0)) %>%
-  set_value_labels(nt_bf_prelac = c("Yes" = 1, "No"=0  )) %>%
-  set_variable_labels(nt_bf_prelac = "Received a prelacteal feed - last-born in the past 2 years ever breast fed")
+
+# m55列が存在するかどうかの事前チェック
+if ("m55" %in% names(KRdata)) {
+  # m55列が存在する場合の処理
+  KRdata <- KRdata %>%
+    mutate(
+      nt_bf_prelac = case_when(
+        (midx == 1 & age < 24) & m4 %in% c(93, 95) & m55 == 1 ~ 1,
+        (midx == 1 & age < 24) & m55 == 0 ~ 0,
+        (midx == 1 & age < 24) & is.na(m55) ~ 0 # m55がNAの場合はNoとして扱う
+      ),
+      nt_bf_prelac_noBirthRecord = 0 # m55が存在する場合は、この変数は常に0
+    ) %>%
+    set_value_labels(nt_bf_prelac = c("Yes" = 1, "No" = 0)) %>%
+    set_variable_labels(nt_bf_prelac = "Received a prelacteal feed - last-born in the past 2 years ever breast fed (with birth record)") %>%
+    set_value_labels(nt_bf_prelac_noBirthRecord = c("Yes" = 1, "No" = 0)) %>%
+    set_variable_labels(nt_bf_prelac_noBirthRecord = "Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data)")
+  
+} else {
+  # m55列が存在しない場合の処理
+  KRdata <- KRdata %>%
+    mutate(
+      nt_bf_prelac = NA_integer_, # m55がないため、nt_bf_prelacはNA
+      nt_bf_prelac_noBirthRecord = case_when(
+        (midx == 1 & age < 24) & m4 %in% c(93, 95) ~ 1, # m55がない場合、かつ条件を満たす
+        (midx == 1 & age < 24) ~ 0 # それ以外の場合
+      )
+    ) %>%
+    set_value_labels(nt_bf_prelac_noBirthRecord = c("Yes" = 1, "No" = 0)) %>%
+    set_variable_labels(nt_bf_prelac_noBirthRecord = "Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data)")
+  
+  # nt_bf_prelacのラベルも設定しておく（NAだが、将来的にm55列が追加される可能性を考慮）
+  attr(KRdata$nt_bf_prelac, "label") <- "Received a prelacteal feed - last-born in the past 2 years ever breast fed (with birth record) - Not applicable (m55 missing)"
+}# ----------------------------------------------------------------------------
 
 # //Using bottle with nipple 
 KRdata <- KRdata %>%
