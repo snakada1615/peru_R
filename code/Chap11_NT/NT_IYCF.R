@@ -58,21 +58,45 @@ KRiycf <- KRiycf %>%
   set_value_labels(nt_bf_curr = c("Yes" = 1, "No"=0  )) %>%
   set_variable_labels(nt_bf_curr = "Currently breastfeeding - last-born under 2 years")
 
-# //breastfeeding status
-KRiycf <- KRiycf %>%
-  mutate(water  = case_when(v409==1  ~ 1 , v409!=1 ~ 0)) %>%
-  mutate(liquids= case_when(v409a==1 | v410==1 | v410a==1 | v412c==1 | v413==1 | v413a==1 | v413b==1 | v413c==1 | v413d==1  ~ 1 , 
-                            v409a!=1 | v410!=1 | v410a!=1 | v412c!=1 | v413!=1 | v413a!=1 | v413b!=1 | v413c!=1 | v413d!=1 ~ 0)) %>%
-  mutate(milk   = case_when(v411==1 | v411a==1 ~ 1 , v411!=1 | v411a!=1 ~ 0)) %>%
-  mutate(solids = case_when(v414a==1 | v414b==1 | v414c==1 | v414d==1 | v414e==1 | v414f==1 | v414g==1 | v414h==1 | v414i==1 | 
-                            v414j==1 | v414k==1 | v414l==1 | v414m==1 | v414n==1 | v414o==1 | v414p==1 | v414q==1 | v414r==1 | 
-                            v414s==1 | v414t==1 | v414u==1 | v414v==1 | v414w==1 | v412a==1 | v412b==1 | m39a==1 ~ 1 ,
-                            v414a!=1 | v414b!=1 | v414c!=1 | v414d!=1 | v414e!=1 | v414f!=1 | v414g!=1 | v414h!=1 | v414i!=1 | 
-                            v414j!=1 | v414k!=1 | v414l!=1 | v414m!=1 | v414n!=1 | v414o!=1 | v414p!=1 | v414q!=1 | v414r!=1 | 
-                            v414s!=1 | v414t!=1 | v414u!=1 | v414v!=1 | v414w!=1 | v412a!=1 | v412b!=1 | m39a!=1~ 0) ) %>%
-  mutate(nt_bf_status = case_when(nt_bf_curr==0 ~ 0, solids==1 ~ 5, milk==1 ~ 4, liquids==1 ~3, water==1 ~2, TRUE~1 )) %>%
-  set_value_labels(nt_bf_status = c("not bf"=0, "exclusively bf"=1, "bf & plain water"=2, "bf & non-milk liquids"=3, "bf & other milk"=4, "bf & complemenatry foods"=5 )) %>%
-  set_variable_labels(nt_bf_status = "Breastfeeding status for last-born child under 2 years")
+
+  # 2005-2012のデータにはv412c/v414v/v414wが存在しないので修正
+  KRiycf <- KRiycf %>%
+    mutate(
+      water  = case_when(v409 == 1 ~ 1, v409 != 1 ~ 0),
+      liquids = case_when(
+        v409a == 1 | v410 == 1 | v410a == 1 | v413 == 1 |
+          v413a == 1 | v413b == 1 | v413c == 1 | v413d == 1 ~ 1,
+        TRUE ~ 0
+      ),
+      milk = case_when(
+        v411 == 1 | v411a == 1 ~ 1,
+        TRUE ~ 0
+      ),
+      solids = case_when(
+        v414a == 1 | v414b == 1 | v414c == 1 | v414d == 1 | v414e == 1 |
+          v414f == 1 | v414g == 1 | v414h == 1 | v414i == 1 | v414j == 1 |
+          v414k == 1 | v414l == 1 | v414m == 1 | v414n == 1 | v414o == 1 |
+          v414p == 1 | v414q == 1 | v414r == 1 | v414s == 1 | v414t == 1 |
+          v414u == 1 | v412a == 1 | v412b == 1 |
+          m39 > 1 ~ 1,
+        TRUE ~ 0
+      ),
+      nt_bf_status = case_when(
+        nt_bf_curr == 0 ~ 0,
+        solids == 1 ~ 5,
+        milk == 1 ~ 4,
+        liquids == 1 ~ 3,
+        water == 1 ~ 2,
+        TRUE ~ 1
+      )
+    ) %>%
+    set_value_labels(nt_bf_status = c(
+      "not bf" = 0, "exclusively bf" = 1, "bf & plain water" = 2,
+      "bf & non-milk liquids" = 3, "bf & other milk" = 4, "bf & complemenatry foods" = 5
+    )) %>%
+    set_variable_labels(
+      nt_bf_status = "Breastfeeding status for last-born child under 2 years"
+    )
 
 # //exclusively breastfed
 KRiycf <- KRiycf %>%
@@ -137,7 +161,7 @@ KRiycf <- KRiycf %>%
   mutate(food4  = case_when(v414d==1  ~ 1 , v414a!=1 ~ 0)) %>%
   mutate(nt_formula  = case_when(v411a==1  ~ 1 , v411a!=1~ 0)) %>% # Given formula
   mutate(nt_milk  = case_when(v411==1  ~ 1 , v411!=1~ 0)) %>% # Given other milk
-  mutate(nt_liquids= case_when(v410==1 | v412c==1 | v413==1  ~ 1 , v410!=1 | v412c!=1 | v413!=1  ~ 0)) %>% # Given other liquids
+  mutate(nt_liquids= case_when(v410==1 | v413==1  ~ 1 , v410!=1 | v413!=1  ~ 0)) %>% # Given other liquids
   mutate(nt_bbyfood  = case_when(v412a==1  ~ 1 , v412a!=1~ 0)) %>% # Given fortified baby food
   mutate(nt_grains  = case_when(v412a==1 | v414e==1 ~ 1 , v412a!=1 | v414e!=1 ~ 0)) %>% # Given grains
   mutate(nt_vita = case_when(v414i==1 | v414j==1 | v414k==1 ~ 1 , v414i!=1 | v414j!=1 | v414k!=1 ~ 0)) %>% # Given Vit A rich foods
@@ -150,7 +174,7 @@ KRiycf <- KRiycf %>%
     (v000 == "UG7" & (v414h==1 |v414m==1 |v414n==1| food2==1)) | (v000 != "UG7" & (v414h==1 | v414m==1 | v414n==1)) ~ 1, 
     (v000 == "UG7" & !(v414h==1 |v414m==1 |v414n==1| food2==1)) | (v000 != "UG7" & !(v414h==1 | v414m==1 | v414n==1)) ~ 0)) %>%
   mutate(nt_eggs  = case_when(v414g==1  ~ 1 , v414g!=1~ 0)) %>% # Given eggs
-  mutate(nt_dairy  = case_when(v414p==1 | v414v==1 ~ 1 , v414p!=1 | v414v!=1 ~ 0)) %>% # Given dairy
+  mutate(nt_dairy  = case_when(v414p==1 ~ 1 , v414p!=1 ~ 0)) %>% # Given dairy
   mutate(nt_solids = case_when( nt_bbyfood==1 | nt_grains==1 | nt_vita==1 | nt_frtveg==1 | nt_root==1 | nt_nuts==1 | nt_meatfish==1 | 
                                 nt_eggs==1 | nt_dairy==1 | v414s==1 ~ 1 ,
                                 nt_bbyfood!=1 | nt_grains!=1 | nt_vita!=1 | nt_frtveg!=1 | nt_root!=1 | nt_nuts!=1 | nt_meatfish!=1 | 
@@ -186,17 +210,23 @@ KRiycf <- KRiycf %>%
 
 # *** Minimum feeding indicators ***
 # //Fed milk or milk products
+# データ構造が異なるのでかなり変更した
 KRiycf <- KRiycf %>%
-  mutate(v469e_ = v469e) %>%
-  replace_with_na(replace = list(v469e_ = c(8)))%>%
-  mutate(v469f_ = v469f) %>%
-  replace_with_na(replace = list(v469f_ = c(8)))%>%
-  mutate(v469x_ = v469x) %>%
-  replace_with_na(replace = list(v469x_ = c(8)))%>%
-  mutate(v469e_ = coalesce(v469e_, 0),
-         v469f_ = coalesce(v469f_, 0),
-         v469x_ = coalesce(v469x_, 0))%>%
-  mutate(totmilkf= v469e_ + v469f_ + v469x_) %>%
+  mutate(
+    v414p_ = as.numeric(v414p),
+    v411_ = as.numeric(v411),
+    v411a_ = as.numeric(v411a),
+    v412_ = as.numeric(v412)
+  ) %>%
+  replace_with_na(replace = list(v414p_ = c(8)))%>%
+  replace_with_na(replace = list(v411_ = c(8)))%>%
+  replace_with_na(replace = list(v411a_ = c(8)))%>%
+  replace_with_na(replace = list(v412_ = c(8)))%>%
+  mutate(v414p_ = coalesce(v414p_, 0),
+         v411_ = coalesce(v411_, 0),
+         v411a_ = coalesce(v411a_, 0),
+         v412_ = coalesce(v412_, 0)) %>%
+  mutate(totmilkf= v414p_ + v411_ + v411a_ + v412_) %>%
   mutate(nt_fed_milk  = 
            case_when(totmilkf>=2 | m4==95 & inrange(age,6,23) ~ 1 , 
                      totmilkf <2 | m4!=95 & inrange(age,6,23) ~ 0)) %>%
