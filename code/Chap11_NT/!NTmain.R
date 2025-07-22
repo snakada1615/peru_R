@@ -17,7 +17,6 @@ library(haven)      # used for Haven labeled DHS variables
 library(labelled)   # used for Haven labeled variable creation
 library(expss)      # for creating tables with Haven labeled data
 library(rJava)      # required for xlsx package
-library(xlsx)       # for exporting to excel
 library(naniar)     # to use replace_with_na function
 library(here)       # to get R project path
 library(fs)         # for file path manipulation
@@ -25,33 +24,33 @@ library(openxlsx) 　# for exporting to excel
 
 #path for R project
 here()
-dataRoot <- here("..", "..", "2012") %>%
-  path_abs() %>%
-  trimws()
 
-# path for this chapter. This is also where the data is stored
+# 分析対象となる年を指定
+year <- 2009
+
+# ソースコードのルートフォルダを指定
 chap <- "Chap11_NT"
 
+# 出力用のルートフォルダを指定
+outputDir <- here("..", "/output", year) %>%
+  normalizePath() %>%
+  trimws() # 正規化してトリムする
+# 出力用のルートフォルダが存在しない場合は作成
+if (!dir_exists(outputDir)) {
+  dir_create(outputDir)
+}
+
+# 各種の関数セット読み込み
 source("myTools.R")
+
+# 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
 source(paste0(chap,"/nt_getDHSfiles.R"))
 
-KRdatafile <- dhsFiles$`2005`$KR
-PRdatafile <- dhsFiles$`2005`$PR
-IRdatafile <- dhsFiles$`2005`$IR
-HRdatafile <- dhsFiles$`2005`$HR
-
-# *******************************************************************************************************************************
-# # KR Files
-# KRdatafile <- "/PEKR6IDT/PEKR6IFL.DTA"
-# # PR Files
-# PRdatafile <- "/PEPR6IDT/PEPR6IFL.DTA"
-# # IR Files
-# IRdatafile <- "/PEIR6IDT/PEIR6IFL.DTA"
-# # MR Files
-# MRdatafile <- "usePR"
-# # HR Files
-# HRdatafile <- "/PEHR6IDT/PEHR6IFL.DTA"
-# ****************************
+# 設定した年に基づいて四種類のファイル名を取得します。
+KRdatafile <- dhsFiles[[as.character(year)]]$KR
+PRdatafile <- dhsFiles[[as.character(year)]]$PR
+IRdatafile <- dhsFiles[[as.character(year)]]$IR
+HRdatafile <- dhsFiles[[as.character(year)]]$HR
 
 # KR file variables
 
@@ -126,11 +125,11 @@ KRiycf <- KRdata %>%
 source(here(paste0(chap,"/NT_IYCF.R")))
 # Purpose: 			Code to compute infant and child feeding indicators
 # 
+# KRiycfをoutput folderにdta形式で保存
+write_dta(KRiycf, paste0(outputDir, "/KRiycf.dta"))
 
 source(here(paste0(chap,"/NT_tables_KR.R")))
 # Purpose: 	Produce tables for indicators computed from KR file. This includes the KRiycf data. 
-
-
 
 # *******************************************************************************************************************************
 # *******************************************************************************************************************************
@@ -141,6 +140,9 @@ PRdata <-  read_dta(PRdatafile)
  
 source(here(paste0(chap,"/NT_CH_NUT.R")))
 # Purpose: 	Code child's anthropometry indicators
+
+# PRdataをoutput folderにdta形式で保存
+write_dta(PRdata, paste0(outputDir, "/PRdata.dta"))
 
 source(here(paste0(chap,"/NT_tables_PR.R")))
 # Purpose: 	Produce tables for indicators computed from the PR file 
@@ -158,7 +160,7 @@ stop('ここでまでくればOK🙆')
 HRdata <-  read_dta(HRdatafile)
 
 source(here(paste0(chap,"/NT_SALT.R")))
-# Purpose: 	Code salt indicators
+# Purpose: 	Code salt indicators  
 
 source(here(paste0(chap,"/NT_tables_HR.R")))
 # Purpose: 	Produce tables for indicators computed from HR file. 

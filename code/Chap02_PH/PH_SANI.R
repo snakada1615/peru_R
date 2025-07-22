@@ -1165,6 +1165,6 @@ WASHdata <- WASHdata %>%
 
 # create sanitation facility location indicator (this variable may sometimes be country specific - e.g. sh109a in some Ghana surveys)
 WASHdata <- WASHdata %>% 
-  mutate(ph_sani_location = hv238a) %>%
+  mutate(ph_sani_location = if ("hv238a" %in% names(.)) hv238a else NA) %>%
   set_variable_labels(ph_sani_location =	"Location of sanitation facility")
 

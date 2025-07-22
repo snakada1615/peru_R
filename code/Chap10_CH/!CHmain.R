@@ -23,23 +23,35 @@ library(survey)     # to calculate weighted ratio for GAR
 #path for R project
 here()
 
-# path for this chapter. This is also where the data is stored
+# 分析対象となる年を指定
+year <- 2009
+
+# ソースコードのルートフォルダを指定
 chap <- "Chap10_CH"
 
-# select your survey
+# 出力用のルートフォルダを指定
+outputDir <- here("..", "/output", year) %>%
+  normalizePath() %>%
+  trimws() # 正規化してトリムする
+# 出力用のルートフォルダが存在しない場合は作成
+if (!dir_exists(outputDir)) {
+  dir_create(outputDir)
+}
 
-# KR Files
-KRdatafile <- "UGKR7BFL.dta"
+# 各種の関数セット読み込み
+source("myTools.R")
 
-# IR Files
-IRdatafile <- "UGIR7BFL.dta"
+# 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
+source("nt_getDHSfiles.R")
 
-# ****************************
-
+# 設定した年に基づいて2種類のファイル名を取得します。
+KRdatafile <- dhsFiles[[as.character(year)]]$KR
+IRdatafile <- dhsFiles[[as.character(year)]]$IR
+# *******************************************************************************************************************************
 # KR file variables
 
 #open dataset
-KRdata <-  read_dta(here(chap,KRdatafile))
+KRdata <-  read_dta(KRdatafile)
 
 source(here(paste0(chap,"/CH_SIZE.R")))
 # Purpose: 	Code child size indicators
@@ -57,6 +69,11 @@ source(here(paste0(chap,"/CH_VAC.R")))
 source(here(paste0(chap,"/CH_STOOL.R")))
 # Purpose:	Safe disposal of stool
 # Note:     This code will create a data subset KRstool to selected for youngest child under age 2 living with the mother
+
+
+# *******************************************************************************************************************************
+stop('ここでまでくればOK🙆')
+# *******************************************************************************************************************************
 
 # do CH_tables.do
 # *Purpose: 	Produce tables for indicators computed from above do files. 

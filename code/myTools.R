@@ -3,83 +3,57 @@
 
 # required libraries for this script
 library(haven)
+library(openxlsx)
 
-
-# ******************************************************************************
-#' @title データフレームから変数ラベルを抽出する
-#' @description Stataの`.dta`ファイルから読み込まれたデータフレームの各変数に付与されている
-#'              ラベル属性を抽出し、変数名とラベルの対応表（データフレーム）として返します。
+#' データフレームから変数ラベルを抽出する関数
 #'
-#' @param df (data.frame) ラベル属性を抽出したいデータフレーム。通常、`haven`パッケージなどで
-#'   `.dta`ファイルを読み込んだ際に、変数にラベルが付与されます。
+#' Stataの .dta ファイルなどを haven::read_dta() で読み込んだ際に
+#' 各変数に付与された "label" 属性を抽出し、
+#' 変数名とラベル対応の一覧データフレームを返します。
 #'
-#' @return (data.frame) 以下の2つの列を持つデータフレームを返します。
-#'   \itemize{
-#'     \item \strong{variable}: (character) 元のデータフレームの変数名。
-#'     \item \strong{label}: (character) 各変数に対応するラベル属性。ラベルが存在しない場合は `NA`。
-#'   }
-#'
-#' @details
-#'   この関数は、`attr(x, "label")` を使用して各列の"label"属性を調べます。
-#'   これは、特に`haven`パッケージの`read_dta()`関数でStataのデータファイルを
-#'   Rに読み込んだ際に、Stataの変数ラベルがRの変数属性として保持される性質を利用しています。
-#'   戻り値のデータフレームは、変数名とそのラベルの一覧を提供し、データの理解や
-#'   報告書の作成に役立ちます。
+#' @param df データフレーム形式のデータセット
+#' @return 変数名 ("variable") と 変数ラベル ("label") の対応表（data.frame）
 #'
 #' @examples
-#' # サンプルデータの作成 (Stataの.dtaファイルから読み込んだ状況をシミュレート)
-#' sample_df <- data.frame(
-#'   id = 1:3,
-#'   age = c(25, 30, 35),
-#'   gender = factor(c(1, 2, 1), levels = c(1, 2), labels = c("Male", "Female"))
-#' )
-#'
-#' # 変数にラベル属性を付与 (通常はread_dtaなどが自動で行う)
-#' attr(sample_df$id, "label") <- "参加者ID"
-#' attr(sample_df$age, "label") <- "年齢"
-#' # genderにはfactorのラベルがあるが、別途"label"属性は付与されていないと仮定
-#'
-#' # ラベルを抽出
-#' variable_labels <- getLabelfromDTA(sample_df)
-#' print(variable_labels)
-#' # 期待される出力:
-#' #   variable  label
-#' # 1       id 参加者ID
-#' # 2      age     年齢
-#' # 3   gender     <NA>
-#'
-#' # データフレームでない入力を試す
-#' # tryCatch({
-#' #   getLabelfromDTA(c(1, 2, 3))
-#' # }, error = function(e) {
-#' #   message("エラー: ", e$message)
-#' # })
-#'
-#' @seealso \code{\link[base]{attr}}, \code{\link[base]{attributes}}, \code{\link[haven]{read_dta}}
-#' @export
-#'
+#' # attr(sample_df$age, "label") <- "年齢" のようにラベルが設定されていれば、抽出されます。
+#' getLabelfromDTA(sample_df)
+
 getLabelfromDTA <- function(df) {
-  # 入力がデータフレームであるかどうかのバリデーション
+  # 入力チェック: データフレームでない場合はエラーを出す
   if (!is.data.frame(df)) {
-    stop("Input must be a data frame.")
+    stop("入力は data.frame クラスである必要があります。")
   }
   
-  # 各列の"label"属性を抽出
-  attr_list <- sapply(df, function(x) {
-    lbl <- attr(x, "label")
-    if (is.null(lbl)) NA else lbl # label属性がなければNA、あればその値
+  # 各変数（列）に対して "label" 属性を取得し、リストに格納
+  label_vec <- sapply(seq_along(df), function(i) {
+    x <- df[[i]]                 # 列を取り出す
+    var_name <- names(df)[i]     # 列名
+    
+    lbl <- attr(x, "label")      # "label" 属性の取得
+    
+    if (is.null(lbl)) {
+      # ラベルが存在しなければ NA
+      return(NA_character_)
+    } else if (length(lbl) > 1) {
+      # 複数ラベル（想定外）の場合は警告し、最初のものだけ使う
+      warning(sprintf("変数 '%s' に複数のラベルが存在します。最初の1つのみを使用します。", var_name))
+      return(as.character(lbl[1]))
+    } else {
+      # 正常に1つのラベルがある場合
+      return(as.character(lbl))
+    }
   })
   
-  # 結果をデータフレームとして整形
+  # 名前（変数名）と結果ベクトルをデータフレームに整形
   label_df <- data.frame(
-    variable = names(attr_list), # 変数名
-    label = attr_list,           # 抽出されたラベル
-    stringsAsFactors = FALSE     # 文字列をファクターに変換しない
+    variable = names(df),     # 列名（変数名）
+    label = label_vec,        # 抽出されたラベル
+    stringsAsFactors = FALSE  # 文字列を factor に変換しない
   )
   
+  # 結果のデータフレームを返却
   return(label_df)
 }
-
 # --- 関数定義ここまで ---
 
 # ******************************************************************************
@@ -289,5 +263,57 @@ getFilesByType <- function(root_folder, filetype) {
   )
   
   return(file_info)
+}
+# --- 関数定義ここまで ---
+
+
+#' 指定したExcelファイルにシートを追加または上書き保存する関数
+#'
+#' @description
+#' 指定したExcelファイル(`.xlsx`)に、データフレームを指定したシート名で書き込みます。
+#' - ファイルが存在しない場合は新規作成します。
+#' - 既存のファイルでシート名が重複している場合、該当シートのみ上書きされます（他のシートは維持されます）。
+#' - 書き込みに成功すると`TRUE`、失敗時は警告を表示し`FALSE`を返します。
+#'
+#' @param file_path 文字列。書き込み対象のExcelファイルのパス（例: "result.xlsx"）
+#' @param sheet_name 文字列。作成・書き込みを行うシート名（例: "Sheet1"）
+#' @param data_to_write データフレーム。Excelシートに書き込むデータ
+#'
+#' @return 論理値。正常終了で`TRUE`、エラー発生時は`FALSE`を返します
+#'
+#' @examples
+#' \dontrun{
+#' df <- data.frame(x = 1:5, y = 6:10)
+#' write_sheet_to_excel("book.xlsx", "data", df)
+#' }
+#' @importFrom openxlsx loadWorkbook createWorkbook addWorksheet writeData saveWorkbook removeWorksheet
+#' @export
+write_sheet_to_excel <- function(file_path, sheet_name, data_to_write) {
+  tryCatch({
+    # ファイルが存在するか確認
+    if (file.exists(file_path)) {
+      wb <- loadWorkbook(file_path)
+      # 同名シートが存在する場合は削除
+      if (sheet_name %in% names(wb)) {
+        removeWorksheet(wb, sheet_name)
+      }
+    } else {
+      wb <- createWorkbook()
+    }
+    
+    # シートを追加してデータを書き込み
+    addWorksheet(wb, sheet_name)
+    writeData(wb, sheet_name, data_to_write)
+    
+    # ファイルを保存（上書き）
+    saveWorkbook(wb, file_path, overwrite = TRUE)
+    
+    # 正常終了：TRUEを返す
+    return(TRUE)
+  }, error = function(e) {
+    # エラーが起きた場合は警告を出してFALSEを返す
+    warning(paste("Excel書き込みエラー:", e$message))
+    return(FALSE)
+  })
 }
 # --- 関数定義ここまで ---

@@ -86,17 +86,12 @@ table_temp <-  KRdata %>%
   set_caption("Breast feeding indicators")
 
   # "Chap11_NT/Tables_bf.xlsx" で試してください（.xlsではなく.xlsxです）
-  file_path <- "Chap11_NT/Tables_bf.xlsx"
-  if (file.exists(file_path)) {
-    wb <- loadWorkbook(file_path)
-    if ("initialbf" %in% names(wb)) removeWorksheet(wb, "initialbf")
-  } else {
-    wb <- createWorkbook()
-  }
-  addWorksheet(wb, "initialbf")
-  writeData(wb, "initialbf", table_temp)
-  saveWorkbook(wb, file_path, overwrite = TRUE)
-  
+
+print(paste0("Saving initial breastfeeding table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_bf.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "initialbf")
+
+
 # **************************************************************************************************
 # * Micronutrient intake
 # **************************************************************************************************
@@ -110,7 +105,12 @@ table_temp <-  KRdata %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Micronutrient intake")
-write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls", sheetName = "micro_allchild", append=TRUE)
+# write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls", sheetName = "micro_allchild", append=TRUE)
+# Save the table to an Excel file
+print(paste0("Saving initial micronutrient table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_nut_ch.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "micro_allchild")
+
 
 # ****************************************************
 # //Bottle feeding
@@ -124,7 +124,12 @@ table_temp <-  KRdata %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Bottle feeding")
-write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "bottlefd", append=TRUE)
+# write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "bottlefd", append=TRUE)
+print(paste0("Saving initial Bottled Feeding table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_bf.xlsx")
+write_sheet_to_excel(data_to_write = table_temp,file_path =  file_path, sheet_name = "bottlefd")
+
+
 
 # **************************************************************************************************
 
@@ -163,7 +168,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Breast feeding status")
-write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "bfstatus", append=TRUE)
+# write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "bfstatus", append=TRUE)
+print(paste0("Saving initial Bottled Feeding table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_bf.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "bottlefd")
 
 # **************************************************************************************************
 # * IYCF indicators
@@ -179,7 +187,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("IYCF indicators on breastfeeding status")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "IYCFbf", append=TRUE)
+print(paste0("Saving IYCF indicators table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp,file_path = file_path, sheet_name = "IYCFbf")
+
 
 # **************************************************************************************************
 # * Foods and liquids consumed
@@ -198,7 +209,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Food and liquids consumed - bf children")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "foods_bfchild", append=TRUE)
+print(paste0("Saving Food and liquids consumed - bf children table to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "foods_bfchild")
+
 
 # *** Among non-breastfeeding children ***
 table_temp <-  KRiycf %>% 
@@ -213,7 +227,9 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Food and liquids consumed - non-bf children")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "foods_nonbfchild", append=TRUE)
+print(paste0("Saving Food and liquids consumed - non-bf children to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "foods_nonbfchild")
 
 # **************************************************************************************************
 # * Minimum acceptable diet
@@ -231,7 +247,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Minimum acceptable diet - bf children")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_bfchild", append=TRUE)
+print(paste0("Saving Minimum acceptable diet - bf children to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "mindiet_bfchild")
+
 
 # *** Among non-breastfeeding children ***
 table_temp <-  KRiycf %>% 
@@ -245,7 +264,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Minimum acceptable diet - non-bf children")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_nonbfchild", append=TRUE)
+print(paste0("Saving Minimum acceptable diet - non-bf children to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "mindiet_nonbfchild")
+
 
 # *** Among all children ***
 table_temp <-  KRiycf %>% 
@@ -258,7 +280,10 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Minimum acceptable diet - all children")
-write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_allchild", append=TRUE)
+print(paste0("Saving Minimum acceptable diet - all children to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_IYCF.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "mindiet_allchild")
+
 
 # **************************************************************************************************
 # * Micronutrient intake
@@ -273,6 +298,8 @@ table_temp <-  KRiycf %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Micronutrient intake - youngest children age 6-23 living with the mother")
-write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls.xls", sheetName = "micro_youngestchild", append=TRUE)
+print(paste0("Saving Micronutrient intake - youngest children age 6-23 living with the mother to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_nut_ch.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "micro_youngestchild")
 
 # **************************************************************************************************

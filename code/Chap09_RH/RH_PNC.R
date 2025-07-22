@@ -229,7 +229,7 @@ if (m70_included==1) {
  	  IRdata <- IRdata %>%
  	    mutate(rh_pnc_nb_timing =
  	             case_when(
- 	               m70_1!=1 & m74_1!=1 ~ 0, #newborns with no check in first 2 months
+ 	               m70_1!=1 ~ 0, #newborns with no check in first 2 months
  	               (m76_1>=10 & m76_1<=29) & ((m75_1 >=207 & m75_1<=297) | (m75_1>=301 & m75_1<397)) ~ 0,
  	               (m76_1>=10 & m76_1<=29) & m75_1 ==100 ~ 1 ,
  	               (m76_1>=10 & m76_1<=29) & m75_1 %in% c(101,102,103) ~ 2 ,
@@ -288,8 +288,8 @@ if (m51_included==0) {
   IRdata <- IRdata %>%
     mutate(nbcheck =
              case_when(
-               (m70_1==1 | m74_1==1) ~ 1,
-               (m70_1!=1 | m74_1!=1) ~ 0)) 
+               (m70_1==1) ~ 1,
+               (m70_1!=1) ~ 0)) 
 
   IRdata <- IRdata %>%
     mutate(pnc_nb_timing_all =
@@ -374,7 +374,7 @@ IRdata <- IRdata %>%
              age<24 & rh_pnc_nb_2days==1 & m76_1 %in% c(12,13) ~ 2,
              age<24 & rh_pnc_nb_2days==1 & m76_1 %in% c(14,15) ~ 3,
              age<24 & rh_pnc_nb_2days==1 & m76_1>=16 & m76_1<=90 ~ 4,
-             age<24 & rh_pnc_nb_2days==1 & m76_1==96 ~ 5,
+               age<24 & rh_pnc_nb_2days==1 & m76_1==96 ~ 5,
              age<24 & rh_pnc_nb_2days==1 & !(m76_1 %in% seq(11:96)) ~ 9 ,
              age>=24 ~ 99 )) %>%
   replace_with_na(replace = list(pnc_nb_pv_hf = c(99))) %>%

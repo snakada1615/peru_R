@@ -2,8 +2,7 @@
 #path for R project
 here()
 
-# create list of DHS root folders by year
-# DHSルートフォルダ関数
+# DHSルートフォルダを取得する関数
 dataRoot <- function(year) {
   return(
     here("..", "..", year) %>%

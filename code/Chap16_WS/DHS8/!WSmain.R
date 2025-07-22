@@ -24,26 +24,37 @@ library(srvyr)
 #path for R project
 here()
 
-# path for this chapter. This is also where the data is stored
+# 分析対象となる年を指定
+year <- 2012
+
+# ソースコードのルートフォルダを指定
 chap <- "Chap02_PH"
 
-# select your survey
+# 出力用のルートフォルダを指定
+outputDir <- here("..", "/output", year) %>%
+  normalizePath() %>%
+  trimws() # 正規化してトリムする
+# 出力用のルートフォルダが存在しない場合は作成
+if (!dir_exists(outputDir)) {
+  dir_create(outputDir)
+}
 
-# HR Files
-HRdatafile <- "RWHR81FL.dta"
+# 各種の関数セット読み込み
+source("myTools.R")
 
-# PR Files
-PRdatafile <- "RWPR81FL.dta"
+# 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
+source("nt_getDHSfiles.R")
 
-# BR Files
-BRdatafile <- "RWBR81FL.dta"
-
-# ****************************
+# 設定した年に基づいて四種類のファイル名を取得します。
+KRdatafile <- dhsFiles[[as.character(year)]]$KR
+PRdatafile <- dhsFiles[[as.character(year)]]$PR
+IRdatafile <- dhsFiles[[as.character(year)]]$IR
+HRdatafile <- dhsFiles[[as.character(year)]]$HR
 
 # open datasets
-HRdata <-  read_dta(here(chap,HRdatafile))
-PRdata <-  read_dta(here(chap,PRdatafile))
-BRdata <-  read_dta(here(chap,BRdatafile))
+HRdata <-  read_dta(HRdatafile)
+# PRdata <-  read_dta(PRdatafile)
+# BRdata <-  read_dta(here(chap,BRdatafile))
 # ****************************
 
 # HR file variables (use for indicators where households is the unit of measurement)
@@ -54,11 +65,18 @@ source(here(paste0(chap,"/PH_SANI.R")))
 
 source(here(paste0(chap,"/PH_WATER.R")))
 # Purpose: 	Code Water Source indicators
- 
+
 HRWASHdata <- WASHdata # tables.R will refer to this dataset for tables on household characteristics
 
 source(here(paste0(chap,"/PH_HOUS.R")))
 # Purpose:	Code housing indicators such as house material, assets, cooking fuel and place, and smoking in the home
+
+
+# *******************************************************************************************************************************
+stop('ここでまでくればOK🙆')
+# *******************************************************************************************************************************
+
+
 
 # **********************************
 # PR file variables (use for indicators where the population is the unit of measurement)

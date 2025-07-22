@@ -21,28 +21,41 @@ library(here)       # to get R project path
 #path for R project
 here()
 
-# Path for this chapter. This is also where the data is stored
+# 分析対象となる年を指定
+year <- 2012
+
+# ソースコードのルートフォルダを指定
 chap <- "Chap03_RC"
 
-#####################################################################################
-## Define datasets
+# 出力用のルートフォルダを指定
+outputDir <- here("..", "/output", year) %>%
+  normalizePath() %>%
+  trimws() # 正規化してトリムする
+# 出力用のルートフォルダが存在しない場合は作成
+if (!dir_exists(outputDir)) {
+  dir_create(outputDir)
+}
 
-# IR Files
-IRdatafile <- "UGIR7BFL.DTA"
+# 各種の関数セット読み込み
+source("myTools.R")
 
-# MR Files
-MRdatafile <- "UGMR7BFL.dta"
+# 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
+source("nt_getDHSfiles.R")
 
-#####################################################################################
-## Do separate R scripts for each subtopic
+# 設定した年に基づいて四種類のファイル名を取得します。
+IRdatafile <- dhsFiles[[as.character(year)]]$IR
 
 # Respondent characteristic indicators for women
-IRdata <-  read_dta(here(chap,IRdatafile))
+IRdata <-  read_dta(IRdatafile)
 
 # create analytic variables
 source(here(paste0(chap,"/RC_CHAR_WM.R")))
 # run the chapter tables
 source(here(paste0(chap,"/RC_tables_WM.R")))
+
+# *******************************************************************************************************************************
+stop('ここでまでくればOK🙆')
+# *******************************************************************************************************************************
 
 #####################################################################################
 

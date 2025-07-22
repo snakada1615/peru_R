@@ -40,7 +40,9 @@ table_temp <-  PRdata %>%
     expss_digits(digits=1)) %>%
   set_caption("Child's anthropometric indicators")
 #Note the mean haz, whz, and waz are computed for the total and not by each background variable. 
-write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls", sheetName = "child_anthro", append=TRUE)
+print(paste0("Saving Child's anthropometric indicators to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_nut_ch.xlsx")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "child_anthro")
 
 # **************************************************************************************************
 # * Anemia in children 6-59 months
@@ -55,7 +57,10 @@ table_temp <-  PRdata %>%
     total_row_position = c("below"),
     expss_digits(digits=1)) %>%
   set_caption("Child's anemia indicators")
-write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls", sheetName = "child_anemia", append=TRUE)
+
+print(paste0("Saving Child's anemia indicators to ", outputDir))
+file_path <- paste0(outputDir, "/Tables_nut_ch.xls")
+write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_name = "child_anemia")
 
 
 

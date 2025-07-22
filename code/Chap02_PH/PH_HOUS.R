@@ -99,13 +99,13 @@ HRdata <- HRdata %>%
   set_variable_labels(ph_cook_clean = "Using clean fuel for cooking")
 
 # //Frequency of smoking in the home
-HRdata <- HRdata %>%
-  mutate(ph_smoke =
-           case_when(
-             hv252<9  ~ hv252 ,
-             hv252>=9 | is.na(hv252) ~ 9)) %>%
-  set_value_labels(ph_smoke = c("Missing" = 9, "Never"=0, "Daily"=1, "Weekly"=2, "Monthlly"=3, "Less than once a month"=4)) %>%
-  set_variable_labels(ph_smoke = "Frequency of smoking at home")
+# HRdata <- HRdata %>%
+#   mutate(ph_smoke =
+#            case_when(
+#              hv252<9  ~ hv252 ,
+#              hv252>=9 | is.na(hv252) ~ 9)) %>%
+#   set_value_labels(ph_smoke = c("Missing" = 9, "Never"=0, "Daily"=1, "Weekly"=2, "Monthlly"=3, "Less than once a month"=4)) %>%
+#   set_variable_labels(ph_smoke = "Frequency of smoking at home")
 
 # *** Household possessions ***
 
@@ -146,13 +146,13 @@ HRdata <- HRdata %>%
   set_variable_labels(ph_tel = "Owns a non-mobile telephone")
 
 # //Computer
-HRdata <- HRdata %>%
-  mutate(ph_comp = 
-           case_when(
-             hv243e==0 | is.na(hv243e) ~ 0,
-             hv243e==1 ~ 1)) %>%
-  set_value_labels(ph_comp = c("Yes" = 1, "No"=0)) %>%
-  set_variable_labels(ph_comp = "Owns a computer")
+# HRdata <- HRdata %>%
+#   mutate(ph_comp = 
+#            case_when(
+#              hv243e==0 | is.na(hv243e) ~ 0,
+#              hv243e==1 ~ 1)) %>%
+#   set_value_labels(ph_comp = c("Yes" = 1, "No"=0)) %>%
+#   set_variable_labels(ph_comp = "Owns a computer")
 
 # //Refrigerator
 HRdata <- HRdata %>%

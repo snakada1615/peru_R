@@ -1,4 +1,36 @@
-.Rproj.user
+
+# R履歴・セッションファイル
 .Rhistory
+.Rapp.history
 .RData
 .Ruserdata
+
+# RStudioプロジェクトファイル
+.Rproj.user/
+
+# Rのデフォルトキャッシュ
+.Rcache/
+
+# パッケージビルドで生成される例コードファイルなど
+.Rcheck/
+
+# Cライブラリのビルドアーティファクト
+*.o
+*.so
+*.dll
+
+# ログファイルや一般的なバックアップファイル
+*.log
+*.tmp
+*.swp
+*~
+
+# データや結果ディレクトリをまとめて管理（必要に応じてコメントアウト解除）
+# data/
+# output/
+# results/
+*.dta
+
+# OS・エディター依存ファイル
+.DS_Store
+Thumbs.db

@@ -243,10 +243,11 @@ KRvac <- KRvac %>%
 # *** Pneumococcal  ***
 # //Pneumococcal 1, 2, 3 either source
 # Some surveys that do not have information on this vaccine.
+print("Pneumonia vaccination were set to zero due to data limitation")
 KRvac <- KRvac %>%
-  mutate(Pneumo1 = case_when(h54%in%c(1,2,3) ~ 1, h54%in%c(0,8) ~ 0  )) %>%
-  mutate(Pneumo2 = case_when(h55%in%c(1,2,3) ~ 1, h55%in%c(0,8) ~ 0  )) %>%
-  mutate(Pneumo3 = case_when(h56%in%c(1,2,3) ~ 1, h56%in%c(0,8) ~ 0  )) %>%
+  mutate(Pneumo1 = 0) %>%
+  mutate(Pneumo2 = 0) %>%
+  mutate(Pneumo3 = 0) %>%
   mutate(Pneumosum= Pneumo1+Pneumo2+Pneumo3)
 # This step is performed for multi-dose vaccines to take care of any gaps in the vaccination history. 
 # See DHS guide to statistics for further explanation
@@ -288,11 +289,13 @@ KRvac <- KRvac %>%
 # *** Rotavirus  ****
 # //Rotavirus 1, 2, 3 either source
 # Some surveys that do not have information on this vaccine.
+print("Rotavirus vaccination were set to zero due to data limitation")
 KRvac <- KRvac %>%
-  mutate(rotav1 = case_when(h57%in%c(1,2,3) ~ 1, h57%in%c(0,8) ~ 0  )) %>%
-  mutate(rotav2 = case_when(h58%in%c(1,2,3) ~ 1, h58%in%c(0,8) ~ 0  )) %>%
-  mutate(rotav3 = case_when(h59%in%c(1,2,3) ~ 1, h59%in%c(0,8) ~ 0  )) %>%
+  mutate(rotav1 = 0) %>%
+  mutate(rotav2 = 0) %>%
+  mutate(rotav3 = 0) %>%
   mutate(rotavsum= rotav1+rotav2+rotav3)
+
 # This step is performed for multi-dose vaccines to take care of any gaps in the vaccination history. 
 # See DHS guide to statistics for further explanation
 KRvac <- KRvac %>%

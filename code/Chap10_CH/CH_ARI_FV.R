@@ -265,11 +265,11 @@ if (h46b_included==1) {
 }
 
 # //Given antibiotics for fever 
-KRdata <- KRdata %>%
-  mutate(ch_fev_antib = 
-           case_when(
-             ch_fever==1 & (h37i==1 | h37j==1)  ~ 1,
-             ch_fever==1 & (ml13i==1 | ml13j ==1)  ~ 1,
-             ch_fever==1 & b5==1 ~ 0  )) %>%
-  set_value_labels(ch_fev_antib = c("Yes" = 1, "No"=0)) %>%
-  set_variable_labels(ch_fev_antib = "Antibiotics taken for fever symptoms")
+# KRdata <- KRdata %>%
+#   mutate(ch_fev_antib = 
+#            case_when(
+#              ch_fever==1 & (h37i==1 | h37j==1)  ~ 1,
+#              ch_fever==1 & (ml13i==1 | ml13j ==1)  ~ 1,
+#              ch_fever==1 & b5==1 ~ 0  )) %>%
+#   set_value_labels(ch_fev_antib = c("Yes" = 1, "No"=0)) %>%
+#   set_variable_labels(ch_fev_antib = "Antibiotics taken for fever symptoms")
