@@ -69,7 +69,7 @@ IRdata <- expss::apply_labels(
 )
 
 table_temp = krdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(group2, total()),
     col_vars = list(fe_amen,fe_abst,fe_insusc),
     weight = wt,

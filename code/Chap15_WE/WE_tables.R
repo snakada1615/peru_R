@@ -38,7 +38,7 @@ MRdata <- MRdata %>%
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = list(we_empl, we_empl_earn),
     weight = wt,
@@ -52,7 +52,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_emply.xls", sheetName = "employ_earn_wo
 # For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, total()),
     col_vars = list(we_empl, we_empl_earn),
     weight = wt,
@@ -68,7 +68,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_emply.xls", sheetName = "employ_earn_me
 
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, numch, v025, v024, v190, total()),
     col_vars = list(we_earn_wm_decide, we_earn_wm_compare),
     weight = wt,
@@ -83,7 +83,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_emply.xls", sheetName = "cash_earn_wome
 # From men's response
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, numch, mv025, mv024, mv190, total()),
     col_vars = list(we_earn_mn_decide),
     weight = wt,
@@ -97,7 +97,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_emply.xls", sheetName = "cash_earn_men"
 # From women's response
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, numch, v025, v024, v190, total()),
     col_vars = list(we_earn_hs_decide),
     weight = wt,
@@ -128,7 +128,7 @@ IRdata <- IRdata %>%
 
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(we_earn_wm_compare2, total()),
     col_vars = list(we_earn_wm_decide, we_earn_hs_decide),
     weight = wt,
@@ -146,7 +146,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_emply.xls", sheetName = "control_earn_w
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v106, v190, total()),
     col_vars = list(we_own_house, we_own_land),
     weight = wt,
@@ -160,7 +160,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "house_land_wm
 #For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_own_house, we_own_land),
     weight = wt,
@@ -176,7 +176,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "house_land_mn
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v106, v190, total()),
     col_vars = list(we_house_deed, we_land_deed),
     weight = wt,
@@ -190,7 +190,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "house_land_de
 #For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_house_deed, we_land_deed),
     weight = wt,
@@ -206,7 +206,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "house_land_de
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v106, v190, total()),
     col_vars = list(we_bank, we_mobile, we_mobile_finance),
     weight = wt,
@@ -220,7 +220,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "bank_phone_wm
 # For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_bank, we_mobile, we_mobile_finance),
     weight = wt,
@@ -240,7 +240,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_assets.xls", sheetName = "bank_phone_mn
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(total()),
     col_vars = list(we_decide_health, we_decide_hhpurch, we_decide_visits),
     weight = wt,
@@ -254,7 +254,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "decision_wm", a
 # For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(total()),
     col_vars = list(we_decide_health, we_decide_hhpurch),
     weight = wt,
@@ -284,7 +284,7 @@ IRdata <- IRdata %>%
 
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, emply, numch, v025, v024, v106, v190, total()),
     col_vars = list(we_decide_health_self, we_decide_hhpurch_self, we_decide_visits_self, we_decide_all, we_decide_none ),
     weight = wt,
@@ -310,7 +310,7 @@ MRdata <- MRdata %>%
 
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, emply, numch, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_decide_health_self, we_decide_hhpurch_self, we_decide_all, we_decide_none ),
     weight = wt,
@@ -327,7 +327,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "decision_vars_m
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, emply, numch, v502, v025, v024, v106, v190, total()),
     col_vars = list(we_dvjustify_burn, we_dvjustify_argue, we_dvjustify_goout, we_dvjustify_neglect, we_dvjustify_refusesex, we_dvjustify_onereas ),
     weight = wt,
@@ -341,7 +341,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "justify_viol_wm
 # For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, emply, numch, mv502, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_dvjustify_burn, we_dvjustify_argue, we_dvjustify_goout, we_dvjustify_neglect, we_dvjustify_refusesex, we_dvjustify_onereas ),
     weight = wt,
@@ -358,7 +358,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "justify_viol_mn
 # For women
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v502, v025, v024, v106, v190, total()),
     col_vars = list(we_justify_refusesex, we_justify_cond ),
     weight = wt,
@@ -372,7 +372,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "justify_nosex_w
 # For men
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv502, mv025, mv024, mv106, mv190, total()),
     col_vars = list(we_justify_refusesex, we_justify_cond ),
     weight = wt,
@@ -388,7 +388,7 @@ write.xlsx(table_temp, "Chap15_WE/Tables_empw.xls", sheetName = "justify_nosex_m
 # Number of reasons that justify wife beating by those who participate in all decision making (only last column)
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(we_num_justifydv, we_num_decide, total()),
     col_vars = list(we_num_justifydv, we_num_decide ),
     weight = wt,

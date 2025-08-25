@@ -102,7 +102,7 @@ BTH_BRG <- BTH_BRG %>%
 
 #  Fertility planning status
 table_temp = BTH_BRG %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(birth_order, age_at_birth, total()),
     col_vars = list(ff_plan_status, total()),
     weight = wt,

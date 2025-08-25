@@ -55,7 +55,7 @@ write.xlsx(table_temp, "Tables_FP_WM.xlsx", sheetName = "use")
 
 # table: FP knowledge of any method, any modern method, any traditional method by background variables
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v106, v190),
     col_vars = list(fp_know_any,   fp_know_mod, total()),
     weight = wt,
@@ -81,7 +81,7 @@ write.xlsx(table_temp, "Tables_FP_WM.xlsx", sheetName = "use")
 
 # table: current use by age
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = v013,
     col_vars = list(total(),fp_cruse_any, fp_cruse_mod, fp_cruse_fster, fp_cruse_mster, 
                     fp_cruse_pill, fp_cruse_iud, fp_cruse_inj, fp_cruse_imp, 
@@ -100,7 +100,7 @@ write.xlsx(table_temp, "Tables_FP_WM.xlsx", sheetName = "use",append=TRUE)
 # create table of current use by age, currently married
 table_temp <-  IRdata %>% 
   filter(v502==1) %>%
-    calc_cro_rpct(
+    cross_rpct(
     cell_vars = v013,
     col_vars = list(total(),fp_cruse_any, fp_cruse_mod, fp_cruse_fster, fp_cruse_mster, 
                     fp_cruse_pill, fp_cruse_iud, fp_cruse_inj, fp_cruse_imp, 
@@ -116,7 +116,7 @@ write.xlsx(table_temp, "Tables_FP_WM.xlsx", sheetName = "use",append=TRUE)
 # create table of current use by number of living children, sexually active, unmarried women
 table_temp <-  IRdata %>% 
   filter(v502!=1 & v528<=30) %>%
-    calc_cro_rpct(
+    cross_rpct(
     cell_vars = v201,
     col_vars = list(total(),fp_cruse_any, fp_cruse_mod, fp_cruse_fster,
                     fp_cruse_mster, fp_cruse_pill, fp_cruse_iud, fp_cruse_inj,
@@ -132,7 +132,7 @@ write.xlsx(table_temp, "Tables_FP_WM.xlsx", sheetName = "use",append=TRUE)
 # create table of current use by age, sexually active, unmarried women
 table_temp <-  IRdata %>% 
   filter(v502==1) %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = v024, v025, v106, v190,
       col_vars = list(total(),fp_cruse_any, fp_cruse_mod, fp_cruse_fster,
                       fp_cruse_mster, fp_cruse_pill, fp_cruse_iud, fp_cruse_inj,

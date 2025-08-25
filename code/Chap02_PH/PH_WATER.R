@@ -97,9 +97,19 @@ WASHdata <- WASHdata %>% mutate(ph_wtr_trt_filt = case_when(
   set_variable_labels(ph_wtr_trt_filt = "Treated water by ceramic, sand, or other filter before) drinking")
 
 # treated water by solar disinfection
-WASHdata <- WASHdata %>% mutate(ph_wtr_trt_solar = case_when(
-  hv237e>=8 ~ 0,
-  TRUE ~ hv237e)) %>%
+if ("hv237e" %in% names(WASHdata)) {
+  WASHdata <- WASHdata %>%
+    mutate(
+      ph_wtr_trt_solar = case_when(
+        hv237e >= 8 ~ 0,
+        TRUE ~ hv237e
+      )
+    )
+} else {
+  WASHdata <- WASHdata %>%
+    mutate(ph_wtr_trt_solar = NA_real_)
+}
+WASHdata <- WASHdata %>% 
   set_value_labels(ph_wtr_trt_solar = c("yes" = 1, "no" = 0)) %>%
   set_variable_labels(ph_wtr_trt_solar ="Treated water by solar disinfection")
 

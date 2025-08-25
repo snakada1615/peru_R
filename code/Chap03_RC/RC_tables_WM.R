@@ -7,6 +7,8 @@
 # Date last modified: March 31 2021 by Mahmoud Elkasabi
 # ******************************************************************************
 
+cat("working up to here: RC_TABLES_WM-01:\n")  
+
 # Background characteristics of respondents - women
 table_temp = IRdata %>%
   tab_cells(v013, v501, v025, v106, v024, v190) %>%
@@ -22,7 +24,7 @@ write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "background_wm",append=F
 
 # Educational attainment - women
 table_temp = IRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
     col_vars = rc_edu,
     weight = wt,
@@ -113,7 +115,7 @@ write.xlsx(M4, "Tables_RC_WM.xlsx", sheetName = "educ_medians_wealth",append=TRU
 # Literacy: Women
 
 table_temp = IRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
     col_vars = list(rc_litr_cats, rc_litr),
     weight = wt,
@@ -129,7 +131,7 @@ write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "Literacy_wm",append=TRU
 
 # Literacy: media exposure
 table_temp = IRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
     col_vars = list(rc_media_newsp, rc_media_tv, rc_media_radio, rc_media_allthree, rc_media_none ),
     weight = wt,
@@ -147,7 +149,7 @@ write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "Media_wm",append=TRUE)
 if (!is.null(IRdata$v171a)){
   
   table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_intr_ever, rc_intr_use12mo, rc_intr_usefreq ),
       weight = wt,
@@ -165,7 +167,7 @@ if (!is.null(IRdata$v171a)){
 
 #  Employment status
   table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_empl),
       weight = wt,
@@ -180,7 +182,7 @@ if (!is.null(IRdata$v171a)){
 
 # Occupation
 table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_occup ),
       weight = wt,
@@ -194,7 +196,7 @@ table_temp = IRdata %>%
   write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "Occupation_wm",append=TRUE)
 
   table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(rc_empl_type, rc_empl_earn, rc_empl_cont,  total()),
       col_vars = list(rc_agri),
       weight = wt,
@@ -209,7 +211,7 @@ table_temp = IRdata %>%
   
 ## Health insurance  
 table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_hins_any, rc_hins_ss, rc_hins_empl, rc_hins_comm, rc_hins_priv, rc_hins_other ),
       weight = wt,
@@ -224,7 +226,7 @@ table_temp = IRdata %>%
   
 ## Tobacco smoking  
 table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_tobc_cig, rc_tobc_other, rc_tobc_smk_any),
       weight = wt,
@@ -237,11 +239,10 @@ table_temp = IRdata %>%
   
   write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "Tobacco_wm",append=TRUE)
 
-
-  ## Smokeless Tobacco use  
-  
+## Smokeless Tobacco use  
+if (exists("rc_tobc_snuffm") && !is.null(rc_tobc_snuffm)){
   table_temp = IRdata %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013, v025, v024, v190,  v501,  v106,  total()),
       col_vars = list(rc_tobc_snuffm, rc_tobc_snuffn, rc_tobc_chew, rc_tobv_betel, rc_tobc_osmkless, rc_tobc_anysmkless, rc_tobc_any),
       weight = wt,
@@ -253,4 +254,5 @@ table_temp = IRdata %>%
   table_temp 
   
   write.xlsx(table_temp, "Tables_RC_WM.xlsx", sheetName = "Smokeless_wm",append=TRUE)
+}
   

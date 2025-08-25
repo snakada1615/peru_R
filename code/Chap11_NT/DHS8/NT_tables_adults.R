@@ -47,7 +47,7 @@ IRdata <- IRdata %>%
 # **************************************************************************************************
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecat, v025, v024, v106, v190, total()),
     col_vars = list(nt_wm_ht, nt_wm_bmi_mean, nt_wm_norm, nt_wm_thin, nt_wm_mthin, nt_wm_modsevthin, nt_wm_ovobese, nt_wm_ovwt, nt_wm_obese),
     weight = wt,
@@ -64,7 +64,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_nut_wm.xls", sheetName = "women_nut", a
 # **************************************************************************************************
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecat, ceb, mstat, iud, v463a, v025, v024, v106, v190, total()),
     col_vars = list(nt_wm_any_anem, nt_wm_mild_anem, nt_wm_mod_anem, nt_wm_sev_anem),
     weight = wt,
@@ -81,7 +81,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_nut_wm.xls", sheetName = "women_anemia"
 # //Number of days women took iron tablets or syrup during pregnancy 
 table_temp <-  IRdata %>% 
   filter(v012>14 & v012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecat, ceb, mstat, iud, v463a, v025, v024, v106, v190, total()),
     col_vars = list(nt_wm_micro_iron, nt_wm_micro_dwm, nt_wm_micro_iod),
     weight = wt,
@@ -121,7 +121,7 @@ MRdata <- MRdata %>%
 # **************************************************************************************************
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecat, mv025, mv024, mv106, mv190, total()),
     col_vars = list(nt_mn_bmi_mean, nt_mn_norm, nt_mn_thin, nt_mn_mthin, nt_mn_modsevthin, nt_mn_ovobese, nt_mn_ovwt, nt_mn_obese),
     weight = wt,
@@ -138,7 +138,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_nut_mn.xls", sheetName = "men_nut", app
 # **************************************************************************************************
 table_temp <-  MRdata %>% 
   filter(mv012>14 & mv012<50) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecat, smoke, mv025, mv024, mv106, mv190, total()),
     col_vars = list(nt_mn_any_anem),
     weight = wt,

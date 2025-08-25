@@ -93,6 +93,8 @@ if ("m55" %in% names(KRdata)) {
         (midx == 1 & age < 24) ~ 0 # それ以外の場合
       )
     ) %>%
+    set_value_labels(nt_bf_prelac = c("Yes" = 1, "No" = 0)) %>%
+    set_variable_labels(nt_bf_prelac = "Received a prelacteal feed - last-born in the past 2 years ever breast fed (with birth record)") %>%
     set_value_labels(nt_bf_prelac_noBirthRecord = c("Yes" = 1, "No" = 0)) %>%
     set_variable_labels(nt_bf_prelac_noBirthRecord = "Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data)")
   

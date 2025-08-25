@@ -25,7 +25,7 @@ expss_digits(digits=1)
 
 # //Person providing assistance during ANC and skilled assistance during ANC
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_anc_pv,rh_anc_pvskill),
     weight = wt,
@@ -40,7 +40,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_ANC.xlsx", sheetName = "Provider", appe
 # ****************************************************
 # // Number of ANC visits in categories and number of months pregnant at first ANC
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, total()),
     col_vars = list(rh_anc_numvs,rh_anc_moprg),
     weight = wt,
@@ -62,7 +62,7 @@ write.xlsx(median, "Chap09_RH/Tables_ANC.xlsx", sheetName = "Median months preg 
 # **************************************
 # //took iron or parasite drugs during pregnancy
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_anc_iron,rh_anc_parast),
     weight = wt,
@@ -78,7 +78,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_ANC.xlsx", sheetName = "Took iron or pa
 # ****************************************************
 # //told of pregnancy complications, blood pressure, urine sample, blood sample taken during ANC visit
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_anc_prgcomp,rh_anc_bldpres, rh_anc_urine, rh_anc_bldsamp),
     weight = wt,
@@ -96,7 +96,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_ANC.xlsx", sheetName = "ANC components 
 # ****************************************************
 # //had 2+ tetanus injections and neonatal tetanus
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_anc_toxinj,rh_anc_neotet),
     weight = wt,
@@ -113,7 +113,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_ANC.xlsx", sheetName = "Tetanus toxoid"
 # *************************************************************************************
 # //PNC timing and PNC within 2 days for mother	
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_pnc_wm_timing,rh_pnc_wm_2days),
     weight = wt,
@@ -128,7 +128,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_PNC.xlsx", sheetName = "Timing mother",
 # ****************************************************
 # //PNC provider for mother
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_pnc_wm_pv),
     weight = wt,
@@ -143,7 +143,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_PNC.xlsx", sheetName = "Provider mother
 # ****************************************************
 # //PNC timing and PNC within 2 days for newborn
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_pnc_nb_timing,rh_pnc_nb_2days),
     weight = wt,
@@ -158,7 +158,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_PNC.xlsx", sheetName = "Timing newborn"
 # ****************************************************
 # //PNC provider for newborn
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_pnc_nb_pv),
     weight = wt,
@@ -175,7 +175,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_PNC.xlsx", sheetName = "Provider newbor
 # ********************************************************************************************
 # //each problem and minimum one problem
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_prob_permit,rh_prob_money,rh_prob_dist,rh_prob_alone,rh_prob_minone),
     weight = wt,
@@ -198,7 +198,7 @@ BRdata <- BRdata %>%
 # ****************************************************
 # //place of delivery
 table_temp <-  BRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = rh_del_pltype,
     weight = wt,
@@ -213,7 +213,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_Deliv.xlsx", sheetName = "Place of deli
 # ****************************************************
 # //type of provider and skilled provider
 table_temp <-  BRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_del_pv,rh_del_pvskill),
     weight = wt,
@@ -228,7 +228,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_Deliv.xlsx", sheetName = "Provider", ap
 # ****************************************************
 # //C-section delivery and timing for C-section
 table_temp <-  BRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v025, v024, v106, v190, total()),
     col_vars = list(rh_del_ces,rh_del_cestime),
     weight = wt,
@@ -243,7 +243,7 @@ write.xlsx(table_temp, "Chap09_RH/Tables_Deliv.xlsx", sheetName = "C-section", a
 # ****************************************************
 # //duration of stay after delivery
 table_temp <-  BRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(rh_del_ces, total()),
     col_vars = rh_del_stay,
     weight = wt,

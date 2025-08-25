@@ -93,7 +93,7 @@ BRdata = BRdata %>%
 # Table 5.5
 
 table_temp = BRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(fe_age_int, fe_pre_sex, fe_pre_surv, fe_bord_cat, v025, v024, v149, v190, total()),
     col_vars = fe_int,
     weight = wt,

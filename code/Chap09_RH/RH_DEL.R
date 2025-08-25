@@ -115,16 +115,32 @@ BRdata <- BRdata %>%
 
 # //Timing of decision for caesarean
 #  some surveys did not ask this question, confirm m17a exists
+# m17aが存在しないため、修正した0
+
+if ("m17a" %in% names(BRdata)) {
+  BRdata <- BRdata %>%
+    mutate(
+      rh_del_cestime = case_when(
+        m17a == 1 ~ 1,
+        m17a == 2 ~ 2,
+        age >= period ~ 99,   # NAではなく一時コード 99
+        TRUE ~ 0
+      )
+    )
+} else {
+  BRdata <- BRdata %>%
+    mutate(rh_del_cestime = 99)  # m17aが無い場合は全部99に
+}
+
 BRdata <- BRdata %>%
-  mutate(rh_del_cestime =
-           case_when(
-             m17a==1 ~ 1 ,
-             m17a==2 ~ 2 , 
-             age>=period ~ 99,
-             TRUE ~ 0 )) %>%
-  replace_with_na(replace = list(rh_del_cestime = c(99))) %>%
-  set_value_labels(rh_del_cestime = c("Vaginal birth"=0, "before labor started"=1, "after labor started"=2  )) %>%
-  set_variable_labels(rh_del_cestime = "Timing of decision to have Caesarean")
+  set_value_labels(rh_del_cestime = c(
+    "Vaginal birth"       = 0,
+    "before labor started" = 1,
+    "after labor started"  = 2,
+    "Not applicable"       = 99
+  )) %>%
+  set_variable_labels(rh_del_cestime = "Timing of decision to have Caesarean") %>%
+  replace_with_na(replace = list(rh_del_cestime = c(99)))  # ラベルを残してNAに変換
 
 # //Duration of stay following recent birth
 BRdata <- BRdata %>%
@@ -136,7 +152,9 @@ BRdata <- BRdata %>%
              (m61>=124 & m61<172) | m61==201 | m61==202 ~ 4 ,
              (m61>=172 & m61<198) | (m61>=203 & m61<298) | (m61>=301 & m61<398) ~ 5 ,
              m61==198 | m61==199 | m61==298 | m61==299 | m61==398 | m61==399 |m61==998 | m61==999 ~ 9 ,
-             rh_del_place!=1 | bidx!=1 | age>=period ~ 99)) %>%
+             rh_del_place!=1 | bidx!=1 | age>=period ~ 99,
+             TRUE ~ 99   # ← これを追加することで、未判定（NA）も 9 にする
+             )) %>%
   replace_with_na(replace = list(rh_del_stay = c(99))) %>%
   set_value_labels(rh_del_stay = c("<6 hours" = 1, "6-11 hours"=2, "12-23 hours"=3, "1-2 days"=4, "3+ days"=5, "Don't know/missing"=9  )) %>%
   set_variable_labels(rh_del_stay = "Duration of stay following recent birth")

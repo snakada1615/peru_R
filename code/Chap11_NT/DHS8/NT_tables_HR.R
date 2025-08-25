@@ -14,7 +14,7 @@ HRdata <- HRdata %>%
   mutate(wt = hv005/1000000)
 
 table_temp <-  HRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(hv025, hv024, hv270, total()),
     col_vars = list(nt_salt_any, nt_salt_iod),
     weight = wt,

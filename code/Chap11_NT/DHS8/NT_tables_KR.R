@@ -75,7 +75,7 @@ KRdata <- KRdata %>%
 # * Initial breastfeeding 
 # **************************************************************************************************
 table_temp <-  KRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(b4, del_pv, del_place, v025, v024, v106, v190, total()),
     col_vars = list(nt_bf_ever, nt_bf_start_1hr, nt_bf_start_1day, nt_bf_prelac),
     weight = wt,
@@ -90,7 +90,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "initialbf", appen
 # * Micronutrient intake
 # **************************************************************************************************
 table_temp <-  KRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agemonths, b4, agem, v025, v024, v106, v190, total()),
     col_vars = list(nt_ch_micro_mp, nt_ch_micro_iron, nt_ch_micro_vas, nt_ch_micro_dwm, nt_ch_micro_iod, nt_ch_food_supp),
     weight = wt,
@@ -104,7 +104,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_nut_ch.xls", sheetName = "micro_allchil
 # ****************************************************
 # //Bottle feeding
 table_temp <-  KRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats, total()),
     col_vars = list(nt_bottle),
     weight = wt,
@@ -143,7 +143,7 @@ KRiycf <- KRiycf %>%
 # **************************************************************************************************
 # //Breastfeeding status
 table_temp <-  KRiycf %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats, total()),
     col_vars = list(nt_bf_status, nt_bf_curr),
     weight = wt,
@@ -159,7 +159,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_bf.xls", sheetName = "bfstatus", append
 # **************************************************************************************************
 # //Breastfeeding status
 table_temp <-  KRiycf %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(total()),
     col_vars = list(nt_ebf, nt_bf_cont_1yr, nt_bf_cont_2yr,nt_food_bf, nt_ageapp_bf, nt_predo_bf),
     weight = wt,
@@ -177,7 +177,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "IYCFbf", append
 # *** Among breastfeeding children ***
 table_temp <-  KRiycf %>% 
   filter(nt_bf_curr==1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,total()),
     col_vars = list(nt_formula, nt_milk, nt_liquids, nt_bbyfood, nt_grains, nt_vita, nt_frtveg, nt_root, 
                     nt_nuts, nt_meatfish, nt_eggs, nt_dairy, nt_solids),
@@ -192,7 +192,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "foods_bfchild",
 # *** Among non-breastfeeding children ***
 table_temp <-  KRiycf %>% 
   filter(nt_bf_curr==0) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,total()),
     col_vars = list(nt_formula, nt_milk, nt_liquids, nt_bbyfood, nt_grains, nt_vita, nt_frtveg, nt_root, 
                     nt_nuts, nt_meatfish, nt_eggs, nt_dairy, nt_solids),
@@ -211,7 +211,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "foods_nonbfchil
 # *** Among breastfeeding children ***
 table_temp <-  KRiycf %>% 
   filter(nt_bf_curr==1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,total()),
     col_vars = list(nt_mdd, nt_mmf, nt_mad ),
     weight = wt,
@@ -225,7 +225,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_bfchild
 # *** Among non-breastfeeding children ***
 table_temp <-  KRiycf %>% 
   filter(nt_bf_curr==0) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,total()),
     col_vars = list(nt_fed_milk, nt_mdd, nt_mmf, nt_mad ),
     weight = wt,
@@ -238,7 +238,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_nonbfch
 
 # *** Among all children ***
 table_temp <-  KRiycf %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,total()),
     col_vars = list(nt_fed_milk, nt_mdd, nt_mmf, nt_mad ),
     weight = wt,
@@ -253,7 +253,7 @@ write.xlsx(table_temp, "Chap11_NT/Tables_IYCF.xls", sheetName = "mindiet_allchil
 # * Micronutrient intake
 # **************************************************************************************************
 table_temp <-  KRiycf %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agecats,b4,nt_bf_curr,agem, v025, v024, v106,v190, total()),
     col_vars = list(nt_ch_micro_vaf, nt_ch_micro_irf),
     weight = wt,

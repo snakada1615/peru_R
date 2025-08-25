@@ -57,7 +57,12 @@ PRdata <- PRdata %>%
 # //Mean haz
 PRdata <- PRdata %>%
   mutate(haz = case_when(hv103 ==1 & hc70<996 ~ hc70/100)) 
-  PRdata$nt_ch_mean_haz <- matrixStats::weightedMean(PRdata$haz, PRdata$wt, idxs = NULL, na.rm = TRUE) 
+PRdata$nt_ch_mean_haz <- matrixStats::weightedMean(PRdata$haz, PRdata$wt, idxs = NULL, na.rm = TRUE) 
+
+# //Individual haz
+PRdata <- PRdata %>%
+  mutate(nt_ch_haz = haz) %>%
+  set_variable_labels(nt_ch_haz = "Height-for-age z-score (haz) for children under 5 years")
 
 # //Severely wasted 
 PRdata <- PRdata %>%
@@ -96,6 +101,11 @@ PRdata <- PRdata %>%
 PRdata <- PRdata %>%
   mutate(whz = case_when(hv103 ==1 & hc72<996 ~ hc72/100)) 
 PRdata$nt_ch_mean_whz <- matrixStats::weightedMean(PRdata$whz, PRdata$wt, idxs = NULL, na.rm = TRUE) 
+
+# //Individual whz
+PRdata <- PRdata %>%
+  mutate(nt_ch_whz = whz) %>%
+  set_variable_labels(nt_ch_whz = "Weight-for-height z-score (whz) for children under 5 years")
 
 # //Severely underweight
 PRdata <- PRdata %>%

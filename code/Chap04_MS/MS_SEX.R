@@ -29,10 +29,10 @@
 
 
 # MEDIAN AGE FUNCTION ----------------------------------------------------------
-calc_median_age <-function() {
+calc_median_age <-function(temp_df, dhssvy2, beg_age) {
   
   # create a age at first sex dataframe with cumulative proportions by each age, use survey weights
-  median_df <- data.frame(prop_cumulative = unclass(round(cumsum(prop.table(svytable(~temp_df$ms_age, design=dhssvy2))),4)))
+  median_df <- data.frame(prop_cumulative = unclass(round(cumsum(prop.table(svytable(~ms_age, design=dhssvy2))),4)))
   median_df$age <- as.numeric(row.names(median_df))
   
   # find age groups before and after the cumulative 50% 
@@ -72,7 +72,8 @@ yesno = c("Yes" = 1, "No" = 0)
 IRdata <- IRdata %>%
   mutate(ms_sex_never = case_when(
     v531==0 ~ 1,
-    TRUE ~ 0)) %>%
+    TRUE ~ 0
+    )) %>%
   set_value_labels(ms_sex_never = yesno) %>%
   set_variable_labels(ms_sex_never = "Never had sex")
 
@@ -136,75 +137,75 @@ IRdata <- IRdata %>%
   set_variable_labels(ms_sex_recent = "Recent sexual activity")
 
 
-
+# # 男性は省略
 # AGE AT FIRST SEX (AFS) (MEN) ------------------------------------------------------
 	
-# Never had sex
-MRdata <- MRdata %>%
-  mutate(ms_sex_never = case_when(
-    mv531==0 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_sex_never = yesno) %>%
-  set_variable_labels(ms_sex_never = "Never had sex")
+# # Never had sex
+# MRdata <- MRdata %>%
+#   mutate(ms_sex_never = case_when(
+#     mv531==0 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_sex_never = yesno) %>%
+#   set_variable_labels(ms_sex_never = "Never had sex")
+# 
+# 
+# # Had sex by age 15
+# MRdata <- MRdata %>%
+#   mutate(ms_afs_15 = case_when(
+#     mv531>=1 & mv531<15 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_afs_15 = yesno) %>%
+#   set_variable_labels(ms_afs_15 = "First sex by age 15")
+# 
+# # Had sex by age 18
+# MRdata <- MRdata %>%
+#   mutate(ms_afs_18 = case_when(
+#     mv531>=1 & mv531<18 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_afs_18 = yesno) %>%
+#   set_variable_labels(ms_afs_18 = "First sex by age 18")
+# 
+# # Had sex by age 20
+# MRdata <- MRdata %>%
+#   mutate(ms_afs_20 = case_when(
+#     mv531>=1 & mv531<20 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_afs_20 = yesno) %>%
+#   set_variable_labels(ms_afs_20 = "First sex by age 20")
+# 
+# # Had sex by age 22
+# MRdata <- MRdata %>%
+#   mutate(ms_afs_22 = case_when(
+#     mv531>=1 & mv531<22 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_afs_22 = yesno) %>%
+#   set_variable_labels(ms_afs_22 = "First sex by age 22")
+# 
+# # Had sex by age 25
+# MRdata <- MRdata %>%
+#   mutate(ms_afs_25 = case_when(
+#     mv531>=1 & mv531<25 ~ 1,
+#     TRUE ~ 0)) %>%
+#   set_value_labels(ms_afs_25 = yesno) %>%
+#   set_variable_labels(ms_afs_25 = "First sex by age 25")
 
-
-# Had sex by age 15
-MRdata <- MRdata %>%
-  mutate(ms_afs_15 = case_when(
-    mv531>=1 & mv531<15 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_afs_15 = yesno) %>%
-  set_variable_labels(ms_afs_15 = "First sex by age 15")
-
-# Had sex by age 18
-MRdata <- MRdata %>%
-  mutate(ms_afs_18 = case_when(
-    mv531>=1 & mv531<18 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_afs_18 = yesno) %>%
-  set_variable_labels(ms_afs_18 = "First sex by age 18")
-
-# Had sex by age 20
-MRdata <- MRdata %>%
-  mutate(ms_afs_20 = case_when(
-    mv531>=1 & mv531<20 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_afs_20 = yesno) %>%
-  set_variable_labels(ms_afs_20 = "First sex by age 20")
-
-# Had sex by age 22
-MRdata <- MRdata %>%
-  mutate(ms_afs_22 = case_when(
-    mv531>=1 & mv531<22 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_afs_22 = yesno) %>%
-  set_variable_labels(ms_afs_22 = "First sex by age 22")
-
-# Had sex by age 25
-MRdata <- MRdata %>%
-  mutate(ms_afs_25 = case_when(
-    mv531>=1 & mv531<25 ~ 1,
-    TRUE ~ 0)) %>%
-  set_value_labels(ms_afs_25 = yesno) %>%
-  set_variable_labels(ms_afs_25 = "First sex by age 25")
-
-
+# 男性は省略
 # RECENT SEXUAL ACTIVITY (MEN) -----------------------------------------------
-
-
-# Recent sexual activity
-MRdata <- MRdata %>%
-  mutate(ms_sex_recent = case_when(
-    mv528 <= 28 ~ 1,
-    mv527 > 128 & mv527 < 312 ~ 2,
-    mv527 >= 401 & mv527 < 997 ~ 3,
-    mv531 == 0 ~ 4)) %>%
-  set_value_labels(ms_sex_recent = c("Sex in last 4 wks" = 1, 
-                                     "Sex in last yr" = 2, 
-                                     "Sex in 1 or more yrs" = 3,
-                                     "Never had sex" = 4)) %>%
-  set_variable_labels(ms_sex_recent = "Recent sexual activity")
-
+# 
+# 
+# # Recent sexual activity
+# MRdata <- MRdata %>%
+#   mutate(ms_sex_recent = case_when(
+#     mv528 <= 28 ~ 1,
+#     mv527 > 128 & mv527 < 312 ~ 2,
+#     mv527 >= 401 & mv527 < 997 ~ 3,
+#     mv531 == 0 ~ 4)) %>%
+#   set_value_labels(ms_sex_recent = c("Sex in last 4 wks" = 1, 
+#                                      "Sex in last yr" = 2, 
+#                                      "Sex in 1 or more yrs" = 3,
+#                                      "Never had sex" = 4)) %>%
+#   set_variable_labels(ms_sex_recent = "Recent sexual activity")
+# 
 
 
 
@@ -243,20 +244,27 @@ for (a in beg_age_list) {
   end_age <- a+4
   
   cat("finding median for ages", beg_age, "to", end_age)
-  
+  cat("here 01")
   #subset the age group using a beginning and ending age and subgroup
   temp_df <- IRdata %>% filter(v012>= beg_age & v012<= end_age) %>%
     select(ms_age, v021, v022, v005)
   
   # weight data
-  dhssvy2 <- svydesign(id = temp_df$v021, strata=temp_df$v022, weights = temp_df$v005/1000000, data=temp_df)
+  dhssvy2 <- svydesign(
+    id = temp_df$v021, 
+    strata=temp_df$v022, 
+    weights = temp_df$v005/1000000, 
+    data=temp_df,
+    nest = TRUE
+    )
   
-  median_age <- calc_median_age()
+  median_age <- calc_median_age(temp_df, dhssvy2, beg_age)
   
   
   #save results
   data_row <- data.frame(paste0(beg_age,"-",end_age), median_age)
   median_sex <- rbind(median_sex, setnames(data_row, names(median_sex)))
+  cat("here 02")
   
   
 }
@@ -299,9 +307,15 @@ for (a in beg_age_list) {
       temp_df <- temp_df[ temp_df[y]==x, ]
       
       # weight data
-      dhssvy2 <- svydesign(id = temp_df$v021, strata=temp_df$v022, weights = temp_df$v005/1000000, data=temp_df)
+      dhssvy2 <- svydesign(
+        id = temp_df$v021, 
+        strata=temp_df$v022, 
+        weights = temp_df$v005/1000000, 
+        data=temp_df,
+        nest = TRUE
+        )
       
-      median_age <- calc_median_age()
+      median_age <- calc_median_age(temp_df, dhssvy2, beg_age)
       
       
       #save results
@@ -316,93 +330,93 @@ for (a in beg_age_list) {
 
 
 
-
+# 男性は省略
 # MEDIAN AGE AT FIRST SEX (MAFS) BY AGE GROUP  (MEN)---------------------------------
 
-# if respondent has not had sex (v531==NA) then replace with 99 to put these at the tail end of distribution for median
-MRdata <- MRdata %>% mutate(ms_age =case_when(mv531==0 ~ 99, TRUE ~ as.numeric(mv531)))
-
-# list of the beginning age groups
-beg_age_list <- c(15, 20, 25, 30, 35, 40, 45)
-
-
-# create empty dataframe to fill in with results
-median_sex_men <- data.frame("age group"=NA, "median afs"=NA)
-
-
-# create loop for each age group
-for (a in beg_age_list) {
-  beg_age <- a
-  end_age <- a+4
-  
-  cat("finding median for ages", beg_age, "to", end_age)
-  
-  #subset the age group using a beginning and ending age and subgroup
-  temp_df <- MRdata %>% filter(mv012>= beg_age & mv012<= end_age) %>%
-    select(ms_age, mv021, mv022, mv005)
-  
-  # weight data
-  dhssvy2 <- svydesign(id = temp_df$mv021, strata=temp_df$mv022, weights = temp_df$mv005/1000000, data=temp_df)
-  
-  median_age <- calc_median_age()
-  
-  
-  #save results
-  data_row <- data.frame(paste0(beg_age,"-",end_age), median_age)
-  median_sex_men <- rbind(median_sex_men, setnames(data_row, names(median_sex_men)))
-  
-  
-}
-
-
-# MEDIAN AGE AT FIRST SEX (MAFS) BY AGE GROUP AND SUBGROUP (MEN)----------------------
-
-
-# mutate a dummy variable to loop through all women instead of subgroup
-MRdata <- MRdata %>% mutate(all = 1) %>% set_variable_labels(all = "total") %>% set_value_labels(all = c("total" = 1))
-
-# list of subgroup characteristics (residence, education, wealth, total)
-subgroup <- c("mv025", "mv106", "mv190", "all")
-
-# list of the beginning age groups  (among subgroups only two age groups used: 20-49, 25-49)
-beg_age_list <- c( 20, 25)
-end_age <- max(MRdata$mv012)  
-
-# create empty dataframe to fill in with results
-median_sex_subgroup_men <- data.frame("age group"=NA, "subgroup"=NA, "level"=NA, "median afs"=NA)
-
-
-
-# create loop for each age group and each level of each subgroup characteristic
-for (a in beg_age_list) {
-  beg_age <- a
-  
-  for(y in subgroup) {  
-    
-    # generate list of unique levels for each subgroup
-    z <- as.vector(remove_val_labels(unique(MRdata[[y]])))
-    
-    # loop through each level of each subgroup
-    for(x in z) {
-      cat("finding median for ages", beg_age, "to", end_age, "subgroup:", y, "level=", x)
-      
-      #subset the age group using a beginning and ending age and subgroup
-      temp_df <- MRdata %>% filter(mv012>= beg_age & mv012<= end_age) %>%
-        select(ms_age, mv025, mv106, mv190, all, mv021, mv022, mv005)
-      temp_df <- temp_df[ temp_df[y]==x, ]
-      
-      # weight data
-      dhssvy2 <- svydesign(id = temp_df$mv021, strata=temp_df$mv022, weights = temp_df$mv005/1000000, data=temp_df)
-      
-      median_age <- calc_median_age()
-      
-      
-      #save results
-      data_row <- data.frame(paste0(beg_age,"-",end_age), var_label(MRdata[,y]), val_label(MRdata[,y],x), median_age)
-      median_sex_subgroup_men <- rbind(median_sex_subgroup_men, setnames(data_row, names(median_sex_subgroup_men)))
-      
-    }
-  }
-  
-}
+# # if respondent has not had sex (v531==NA) then replace with 99 to put these at the tail end of distribution for median
+# MRdata <- MRdata %>% mutate(ms_age =case_when(mv531==0 ~ 99, TRUE ~ as.numeric(mv531)))
+# 
+# # list of the beginning age groups
+# beg_age_list <- c(15, 20, 25, 30, 35, 40, 45)
+# 
+# 
+# # create empty dataframe to fill in with results
+# median_sex_men <- data.frame("age group"=NA, "median afs"=NA)
+# 
+# 
+# # create loop for each age group
+# for (a in beg_age_list) {
+#   beg_age <- a
+#   end_age <- a+4
+#   
+#   cat("finding median for ages", beg_age, "to", end_age)
+#   
+#   #subset the age group using a beginning and ending age and subgroup
+#   temp_df <- MRdata %>% filter(mv012>= beg_age & mv012<= end_age) %>%
+#     select(ms_age, mv021, mv022, mv005)
+#   
+#   # weight data
+#   dhssvy2 <- svydesign(id = temp_df$mv021, strata=temp_df$mv022, weights = temp_df$mv005/1000000, data=temp_df)
+#   
+#   median_age <- calc_median_age()
+#   
+#   
+#   #save results
+#   data_row <- data.frame(paste0(beg_age,"-",end_age), median_age)
+#   median_sex_men <- rbind(median_sex_men, setnames(data_row, names(median_sex_men)))
+#   
+#   
+# }
+# 
+# 
+# # MEDIAN AGE AT FIRST SEX (MAFS) BY AGE GROUP AND SUBGROUP (MEN)----------------------
+# 
+# 
+# # mutate a dummy variable to loop through all women instead of subgroup
+# MRdata <- MRdata %>% mutate(all = 1) %>% set_variable_labels(all = "total") %>% set_value_labels(all = c("total" = 1))
+# 
+# # list of subgroup characteristics (residence, education, wealth, total)
+# subgroup <- c("mv025", "mv106", "mv190", "all")
+# 
+# # list of the beginning age groups  (among subgroups only two age groups used: 20-49, 25-49)
+# beg_age_list <- c( 20, 25)
+# end_age <- max(MRdata$mv012)  
+# 
+# # create empty dataframe to fill in with results
+# median_sex_subgroup_men <- data.frame("age group"=NA, "subgroup"=NA, "level"=NA, "median afs"=NA)
+# 
+# 
+# 
+# # create loop for each age group and each level of each subgroup characteristic
+# for (a in beg_age_list) {
+#   beg_age <- a
+#   
+#   for(y in subgroup) {  
+#     
+#     # generate list of unique levels for each subgroup
+#     z <- as.vector(remove_val_labels(unique(MRdata[[y]])))
+#     
+#     # loop through each level of each subgroup
+#     for(x in z) {
+#       cat("finding median for ages", beg_age, "to", end_age, "subgroup:", y, "level=", x)
+#       
+#       #subset the age group using a beginning and ending age and subgroup
+#       temp_df <- MRdata %>% filter(mv012>= beg_age & mv012<= end_age) %>%
+#         select(ms_age, mv025, mv106, mv190, all, mv021, mv022, mv005)
+#       temp_df <- temp_df[ temp_df[y]==x, ]
+#       
+#       # weight data
+#       dhssvy2 <- svydesign(id = temp_df$mv021, strata=temp_df$mv022, weights = temp_df$mv005/1000000, data=temp_df)
+#       
+#       median_age <- calc_median_age()
+#       
+#       
+#       #save results
+#       data_row <- data.frame(paste0(beg_age,"-",end_age), var_label(MRdata[,y]), val_label(MRdata[,y],x), median_age)
+#       median_sex_subgroup_men <- rbind(median_sex_subgroup_men, setnames(data_row, names(median_sex_subgroup_men)))
+#       
+#     }
+#   }
+#   
+# }
 

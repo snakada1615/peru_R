@@ -58,7 +58,7 @@ HRdata_long <- HRdata_long %>%
 # Use of existing ITNs
 table_temp <-  HRdata_long %>% 
   filter(ml_ownnet==1) %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(hv025, hv024, hv270, total()),
     col_vars = list(ml_sleepnet),
     weight = wt,

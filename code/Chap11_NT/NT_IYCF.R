@@ -162,7 +162,7 @@ KRiycf <- KRiycf %>%
   mutate(nt_formula  = case_when(v411a==1  ~ 1 , v411a!=1~ 0)) %>% # Given formula
   mutate(nt_milk  = case_when(v411==1  ~ 1 , v411!=1~ 0)) %>% # Given other milk
   mutate(nt_liquids= case_when(v410==1 | v413==1  ~ 1 , v410!=1 | v413!=1  ~ 0)) %>% # Given other liquids
-  mutate(nt_bbyfood  = case_when(v412a==1  ~ 1 , v412a!=1~ 0)) %>% # Given fortified baby food
+  mutate(nt_bbyfood  = case_when(v412a==1  ~ 1 , v412a!=1~ 0, TRUE ~ 0)) %>% # Given fortified baby food
   mutate(nt_grains  = case_when(v412a==1 | v414e==1 ~ 1 , v412a!=1 | v414e!=1 ~ 0)) %>% # Given grains
   mutate(nt_vita = case_when(v414i==1 | v414j==1 | v414k==1 ~ 1 , v414i!=1 | v414j!=1 | v414k!=1 ~ 0)) %>% # Given Vit A rich foods
   mutate(nt_frtveg  = case_when(v414l==1  ~ 1 , v414l!=1~ 0)) %>% # Given other fruits or vegetables

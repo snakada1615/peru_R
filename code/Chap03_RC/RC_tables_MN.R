@@ -25,7 +25,7 @@ write.xlsx(table_temp, "Tables_RC_MN.xlsx", sheetName = "background_MN",append=F
 
 table_temp = MRdata %>%
   filter(mv012 <= 49) %>%   # comment out for age 15+
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
     col_vars = rc_edu,
     weight = wt,
@@ -119,7 +119,7 @@ write.xlsx(M4, "Tables_RC_MN.xlsx", sheetName = "educ_medians_wealth",append=TRU
 
 table_temp = MRdata %>%
   filter(mv012 <= 49) %>%   # comment out for age 15+
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
     col_vars = list(rc_litr_cats, rc_litr),
     weight = wt,
@@ -137,7 +137,7 @@ write.xlsx(table_temp, "Tables_RC_MN.xlsx", sheetName = "Literacy_MN",append=TRU
 
 table_temp = MRdata %>%
   filter(mv012 <= 49) %>%   # comment out for age 15+
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
     col_vars = list(rc_media_newsp, rc_media_tv, rc_media_radio, rc_media_allthree, rc_media_none ),
     weight = wt,
@@ -156,7 +156,7 @@ if (!is.null(MRdata$mv171a)){
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_intr_ever, rc_intr_use12mo, rc_intr_usefreq ),
       weight = wt,
@@ -176,7 +176,7 @@ if (!is.null(MRdata$mv171a)){
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_empl),
       weight = wt,
@@ -193,7 +193,7 @@ if (!is.null(MRdata$mv171a)){
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_occup ),
       weight = wt,
@@ -208,7 +208,7 @@ if (!is.null(MRdata$mv171a)){
 
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(rc_empl_type, rc_empl_earn, rc_empl_cont,  total()),
       col_vars = list(rc_agri),
       weight = wt,
@@ -225,7 +225,7 @@ if (!is.null(MRdata$mv171a)){
 
 table_temp = MRdata %>%
   filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_hins_any, rc_hins_ss, rc_hins_empl, rc_hins_comm, rc_hins_priv, rc_hins_other ),
       weight = wt,
@@ -242,7 +242,7 @@ table_temp = MRdata %>%
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_tobc_cig, rc_tobc_other, rc_tobc_smk_any, rc_smk_freq),
       weight = wt,
@@ -260,7 +260,7 @@ table_temp = MRdata %>%
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv013, mv025, mv024, mv190,  mv501,  mv106,  total()),
       col_vars = list(rc_tobc_snuffm, rc_tobc_snuffn, rc_tobc_chew, rc_tobv_betel, rc_tobc_osmkless, rc_tobc_anysmkless, rc_tobc_any),
       weight = wt,
@@ -277,7 +277,7 @@ table_temp = MRdata %>%
   
   table_temp = MRdata %>%
     filter(mv012 <= 49) %>%   # comment out for age 15+
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(mv025, total()),
       col_vars = list(rc_cig_day),
       weight = wt,

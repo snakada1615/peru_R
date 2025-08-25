@@ -29,7 +29,7 @@ PRdata <- PRdata %>%
 # * Anthropometric indicators for children under age 5
 # **************************************************************************************************
 table_temp <-  PRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agemonths, hc27, hv025, hv024, hv270, total()),
     col_vars = list(nt_ch_sev_stunt, nt_ch_stunt, nt_ch_mean_haz, nt_ch_sev_wast, nt_ch_wast, 
                     nt_ch_ovwt_ht, nt_ch_mean_whz, nt_ch_sev_underwt, nt_ch_underwt, nt_ch_ovwt_age, nt_ch_mean_waz),
@@ -48,7 +48,7 @@ write_sheet_to_excel(data_to_write = table_temp, file_path = file_path, sheet_na
 # * Anemia in children 6-59 months
 # **************************************************************************************************
 table_temp <-  PRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(agemonths, hc27, hv025, hv024, hv270, total()),
     col_vars = list(nt_ch_any_anem,nt_ch_mild_anem,nt_ch_mod_anem,nt_ch_sev_anem),
     weight = wt,

@@ -8,6 +8,14 @@
 # ******************************************************************************
 rm(list = ls(all = TRUE))
 
+# 以下のファイルを参照
+# ー栄養			NT(Chap11)
+# ーWASH関連データ　　HR(Chap16)
+# ーワクチン関連　　	KR(Chap10)
+# ー教育関連　		    IR(Chap03)
+# ー産前産後ケア　	  IR(Chap09)
+# ー家族計画関連　	  IR/MR(Chap04)
+
 # libraries needed
 library(tidyverse)  # most variable creation here uses tidyverse 
 library(tidyselect) # used to select variables in FP_EVENTS.R
@@ -21,62 +29,91 @@ library(sjlabelled) # to set variables label
 library(survey)  # to calculate weighted ratio for GAR
 library(srvyr)
 
+#*******************************************************************************************************************************
 #path for R project
 here()
-
-# 分析対象となる年を指定
-year <- 2012
-
-# ソースコードのルートフォルダを指定
-chap <- "Chap02_PH"
-
-# 出力用のルートフォルダを指定
-outputDir <- here("..", "/output", year) %>%
-  normalizePath() %>%
-  trimws() # 正規化してトリムする
-# 出力用のルートフォルダが存在しない場合は作成
-if (!dir_exists(outputDir)) {
-  dir_create(outputDir)
-}
 
 # 各種の関数セット読み込み
 source("myTools.R")
 
+# DHSデータのルートフォルダを指定
+source_folder = normalizePath(here("..", "..")) # ソースコードのルートフォルダを正規化
+
+# ソースコードのルートフォルダを指定
+chap <- "Chap02_PH"
+
+
+# 単一の年を指定する場合
+# year <- c("2012")
+# loopを回す場合
+year <- c("2005", "2008", "2009", "2010", "2011", "2012")
+
 # 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
-source("nt_getDHSfiles.R")
+source("getDHSfiles.R")
 
-# 設定した年に基づいて四種類のファイル名を取得します。
-KRdatafile <- dhsFiles[[as.character(year)]]$KR
-PRdatafile <- dhsFiles[[as.character(year)]]$PR
-IRdatafile <- dhsFiles[[as.character(year)]]$IR
-HRdatafile <- dhsFiles[[as.character(year)]]$HR
+dhsFiles <- get_dhs_file(
+  yearlist = year,
+  root_folder = source_folder
+)
+#*******************************************************************************************************************************
+goAnalysis <- function(year){
+  # 設定した年に基づいて四種類のファイル名を取得します。
+  HRdatafile <- dhsFiles[[as.character(year)]]$HR
+  
+  #open dataset
+  HRdata <-  read_dta(HRdatafile)
 
-# open datasets
-HRdata <-  read_dta(HRdatafile)
-# PRdata <-  read_dta(PRdatafile)
-# BRdata <-  read_dta(here(chap,BRdatafile))
-# ****************************
+  # HR file variables (use for indicators where households is the unit of measurement)
+  WASHdata <- HRdata #same code can be used for PR or HR files, but must be specified here
+  
+  source(here(paste0(chap,"/PH_SANI.R")), local = environment())
+  # Purpose: 	Code Sanitation indicators
+  
+  source(here(paste0(chap,"/PH_WATER.R")), local = environment())
+  # Purpose: 	Code Water Source indicators
+  
+  HRWASHdata <- WASHdata # tables.R will refer to this dataset for tables on household characteristics
+  
+  source(here(paste0(chap,"/PH_HOUS.R")), local = environment())
+  # Purpose:	Code housing indicators such as house material, assets, cooking fuel and place, and smoking in the home
+  
+  # 出力用のルートフォルダを指定
+  outputDir <- here("..", "/output", year) %>%
+    normalizePath() %>%
+    trimws() # 正規化してトリムする
 
-# HR file variables (use for indicators where households is the unit of measurement)
-WASHdata <- HRdata #same code can be used for PR or HR files, but must be specified here
+    
+  # 出力用のルートフォルダが存在しない場合は作成
+  if (!dir_exists(outputDir)) {
+    dir_create(outputDir)
+  }
+  
+  HRWASHdata <- HRWASHdata %>%
+    mutate(year = year)
+  
+  # KRdataから必要な変数を選択
+  vars_to_keep <- HRWASHdata %>%
+    select(starts_with("ph")) %>%
+    names() %>%
+    append(c("year", "hv001", "hv002", "hv003", "hv005", "hv013", "hv025", "hv026")) # add the variables we need to keep
+  
+  # 順序を保って選択
+  HRWASHdata <- HRWASHdata[, vars_to_keep]
+  
+  # KRdataをoutput folderにdta形式で保存
+  write_dta(HRWASHdata, paste0(outputDir, "/HRWASHdata-ws.dta"))
+}
 
-source(here(paste0(chap,"/PH_SANI.R")))
-# Purpose: 	Code Sanitation indicators
-
-source(here(paste0(chap,"/PH_WATER.R")))
-# Purpose: 	Code Water Source indicators
-
-HRWASHdata <- WASHdata # tables.R will refer to this dataset for tables on household characteristics
-
-source(here(paste0(chap,"/PH_HOUS.R")))
-# Purpose:	Code housing indicators such as house material, assets, cooking fuel and place, and smoking in the home
-
+# *******************************************************************************************************************************
+#** ここから実行
+for (yr in year) {
+  cat("Processing year:", yr, "\n")
+  goAnalysis(yr)
+}
 
 # *******************************************************************************************************************************
 stop('ここでまでくればOK🙆')
 # *******************************************************************************************************************************
-
-
 
 # **********************************
 # PR file variables (use for indicators where the population is the unit of measurement)
@@ -126,8 +163,6 @@ source(here(paste0(chap,"/PH_POP.R")))
 source(here(paste0(chap,"/PH_GINI.R")))
 # Purpose:	Code to produce Gini index table. 
 # Note: This code will collapse the data and produce the table Table_gini.xls
-
-
 
 source(here(paste0(chap,"/PH_tables.R")))
 # Purpose: 	Produce tables for indicators computed from the above do files 

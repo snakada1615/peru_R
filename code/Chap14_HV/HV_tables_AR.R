@@ -41,7 +41,7 @@ AR_PMRdata <- AR_PMRdata %>%
 # Coverage of HIV testing
   # Testing status among women
 table_temp <-  AR_PMRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(hv025, hv024, age_wm, edu_wm, hv270, total()),
     col_vars = list(hv_hiv_test_wm),
     #   weight = wt,
@@ -54,7 +54,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_coverage_wm",append=TRU
   
 # Testing status among men
 table_temp <-  AR_PMRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(hv025, hv024, age_mn, edu_mn, hv270, total()),
     col_vars = list(hv_hiv_test_mn),
     #   weight = wt,
@@ -67,7 +67,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_coverage_mn",append=TRU
 
 # Testing status among all
 table_temp <-  AR_PMRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(hv025, hv024, hv270, total()),
     col_vars = list(hv_hiv_test_tot),
     #   weight = wt,

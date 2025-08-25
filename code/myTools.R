@@ -4,6 +4,15 @@
 # required libraries for this script
 library(haven)
 library(openxlsx)
+library(stringr)
+library(dplyr)
+library(psych) # for describe function
+
+
+#' @title Hello World 関数
+hello <- function() {
+  message("Hello, World!")
+}
 
 #' データフレームから変数ラベルを抽出する関数
 #'
@@ -11,6 +20,7 @@ library(openxlsx)
 #' 各変数に付与された "label" 属性を抽出し、
 #' 変数名とラベル対応の一覧データフレームを返します。
 #'
+#' @title getLabelfromDTA：
 #' @param df データフレーム形式のデータセット
 #' @return 変数名 ("variable") と 変数ラベル ("label") の対応表（data.frame）
 #'
@@ -57,7 +67,7 @@ getLabelfromDTA <- function(df) {
 # --- 関数定義ここまで ---
 
 # ******************************************************************************
-#' @title ディレクトリツリーの描画 (内部補助関数)
+#' @title draw_tree：ディレクトリツリーの描画 (内部補助関数)
 #' @description 指定されたディレクトリ以下のファイルやサブディレクトリの階層構造を、
 #'              ツリー形式でコンソールに再帰的に描画します。
 #'              この関数は通常、直接呼び出すのではなく、より上位の関数 (`print_directory_tree`など)
@@ -145,7 +155,7 @@ draw_tree <- function(path, prefix = "", is_last = TRUE, show_hidden = FALSE, sh
 
 # --- 関数定義ここまで ---
 # ******************************************************************************
-#' @title データフレーム内の変数の存在確認
+#' @title check_vars：データフレーム内の変数の存在確認
 #' 
 #' @description 指定された変数名が、入力データフレーム（data.frame）内に
 #' 存在するかどうかを順に確認し、結果を標準出力に表示します。
@@ -200,7 +210,7 @@ check_vars <- function(data, vars) {
 # ******************************************************************************
 
 # ******************************************************************************
-#' @title 指定ディレクトリ以下の指定タイプのファイル一覧を取得
+#' @title getFilesByType：指定ディレクトリ以下の指定タイプのファイル一覧を取得
 #'
 #' @description 任意の拡張子（例：".dta" や ".csv"）にマッチするファイルを、指定された
 #' ルートフォルダ以下（再帰的）から検索し、ファイル名とその属するサブフォルダの
@@ -268,7 +278,7 @@ getFilesByType <- function(root_folder, filetype) {
 
 
 #' 指定したExcelファイルにシートを追加または上書き保存する関数
-#'
+#' @title write_sheet_to_excel
 #' @description
 #' 指定したExcelファイル(`.xlsx`)に、データフレームを指定したシート名で書き込みます。
 #' - ファイルが存在しない場合は新規作成します。
@@ -315,5 +325,33 @@ write_sheet_to_excel <- function(file_path, sheet_name, data_to_write) {
     warning(paste("Excel書き込みエラー:", e$message))
     return(FALSE)
   })
+}
+# --- 関数定義ここまで ---
+
+# ******************************************************************************
+#' @title get_label_list
+#' @description
+#' データフレームの各変数に設定されたラベルを抽出し、
+#' 変数名とラベルの対応表をデータフレーム形式で返します。
+#' この関数は、特にStataやHavenで読み込んだデータセットの
+#' 変数ラベルを確認する際に便利です。
+#' @param df データフレーム。変数ラベルを抽出する対象のデータセット。
+#' @return 変数名とラベルの対応表を含むデータフレーム。
+# ******************************************************************************
+
+get_label_list <- function(df) {
+  
+  labels <- sapply(df, function(x) {
+    lbl <- attr(x, "label")
+    if (is.null(lbl)) NA else lbl
+  })
+  
+  temp_label <- data.frame(
+    variable = names(df),
+    label = labels,
+    stringsAsFactors = FALSE
+  )
+  
+  return(temp_label)
 }
 # --- 関数定義ここまで ---

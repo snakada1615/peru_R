@@ -17,7 +17,7 @@
 # HIV prevalence among couples
   # among women
 table_temp <-  CRARmerge %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, mv013, v025, v024, v106, mv106, v190, total()),
     col_vars = list(hv_couple_hiv_status),
     weight = wt,

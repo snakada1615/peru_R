@@ -64,7 +64,7 @@ IRdata = IRdata %>%
   mutate(fe_preg = set_label(fe_preg, label = "Currently pregnant by background variables"))
   
 table_temp = IRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(residence, region, education, wealth, total()),
     col_vars = fe_preg,
     weight = wt,
@@ -87,7 +87,7 @@ IRdata = IRdata %>%
   add_labels(fe_ceb_num, labels = c(`10+` = 10))
   
 table_temp = IRdata %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = fe_ceb_num ,
     weight = wt,
@@ -127,7 +127,7 @@ write.xlsx(table_temp, "Tables_FE.xlsx", sheetName = "fe_ceb_mean",append=TRUE)
 
 table_temp = IRdata %>%
   filter(v502 == 1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = fe_ceb_num,
     weight = wt,
@@ -239,7 +239,7 @@ IRdata <- expss::apply_labels(
 
 table_temp = IRdata %>%
   filter(v012 >= 30) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(fe_meno_age, total()),
     col_vars = fe_meno,
     weight = wt,
@@ -267,7 +267,7 @@ IRdata = IRdata %>%
 
 table_temp = IRdata %>%
   filter(v013 == 1) %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v012, residence, region, education, wealth, total()),
     col_vars = fe_teen_birth,
     weight = wt,
@@ -295,7 +295,7 @@ IRdata = IRdata %>%
 
 table_temp = IRdata %>%
   filter(v013 == 1) %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v012, residence, region, education, wealth, total()),
     col_vars = fe_teen_preg,
     weight = wt,
@@ -323,7 +323,7 @@ IRdata = IRdata %>%
 
 table_temp = IRdata %>%
   filter(v013 == 1) %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v012, residence, region, education, wealth, total()),
     col_vars = fe_teen_beg,
     weight = wt,

@@ -22,7 +22,7 @@ IRMRARmerge <- IRMRARmerge %>%
   # among women
 table_temp <-  IRMRARmerge %>% 
   filter(sex==2) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = list(hv_hiv_pos,hv_hiv1_pos,hv_hiv2_pos,hv_hiv1or2_pos),
     weight = wt,
@@ -36,7 +36,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_prev_wm",append=TRUE)
 # among men
 table_temp <-  IRMRARmerge %>% 
   filter(sex==1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = list(hv_hiv_pos,hv_hiv1_pos,hv_hiv2_pos,hv_hiv1or2_pos),
     weight = wt,
@@ -49,7 +49,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_prev_mn",append=TRUE)
 
 # among all
 table_temp <-  IRMRARmerge %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v013, total()),
     col_vars = list(hv_hiv_pos,hv_hiv1_pos,hv_hiv2_pos,hv_hiv1or2_pos),
     weight = wt,
@@ -66,7 +66,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_prev_all",append=TRUE)
 # among women
 table_temp <-  IRMRARmerge %>% 
   filter(sex==2) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_w,timeaway,timeaway12m,preg,ancplace,agesex,numprtnr,multisex,prtnrcohab,condomuse,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -80,7 +80,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_back_wm",append=TRUE)
 # among men
 table_temp <-  IRMRARmerge %>% 
   filter(sex==1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_m,timeaway,timeaway12m,agesex,numprtnr,multisex,prtnrcohab,condomuse,paidsex,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -93,7 +93,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_back_mn",append=TRUE)
 
 # among all
 table_temp <-  IRMRARmerge %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_t,timeaway,timeaway12m,agesex,numprtnr,multisex,prtnrcohab,condomuse,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -110,7 +110,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_back_all",append=TRUE)
 table_temp <-  IRMRARmerge %>% 
   filter(v013<3) %>%
   filter(sex==2) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_w,timeaway,timeaway12m,preg,ancplace,agesex,numprtnr,multisex,prtnrcohab,condomuse,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -125,7 +125,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_1524_wm",append=TRUE)
 table_temp <-  IRMRARmerge %>% 
   filter(v013<3) %>%
   filter(sex==1) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_m,timeaway,timeaway12m,agesex,numprtnr,multisex,prtnrcohab,condomuse,paidsex,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -139,7 +139,7 @@ write.xlsx(table_temp, "Tables_HV.xlsx", sheetName = "hv_1524_mn",append=TRUE)
 # among all
 table_temp <-  IRMRARmerge %>% 
   filter(v013<3) %>%
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v131,v130,empl,v025,v024,v106,v190,v501,poly_t,timeaway,timeaway12m,agesex,numprtnr,multisex,prtnrcohab,condomuse,sti12m,test_prior, total()),
     col_vars = list(hv_hiv_pos),
     weight = wt,
@@ -209,7 +209,7 @@ if (check==1) {
   # Circumcised by health professional
   table_temp <-  IRMRARmerge %>% 
     filter(sex==1 & hv_hiv_circum_skilled ==1) %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013,v131,v130,v025,v024,v106,v190, total()),
       col_vars = list(hv_hiv_pos),
       weight = wt,
@@ -234,7 +234,7 @@ if (check==1) {
   # Circumcised by traditional/other
   table_temp <-  IRMRARmerge %>% 
     filter(sex==1 & hv_hiv_circum_trad ==1) %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013,v131,v130,v025,v024,v106,v190, total()),
       col_vars = list(hv_hiv_pos),
       weight = wt,
@@ -259,7 +259,7 @@ if (check==1) {
   # All circumcised
   table_temp <-  IRMRARmerge %>% 
     filter(sex==1 & hv_hiv_circum_pos ==1) %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013,v131,v130,v025,v024,v106,v190, total()),
       col_vars = list(hv_hiv_pos),
       weight = wt,
@@ -284,7 +284,7 @@ if (check==1) {
   # Uncircumcised
   table_temp <-  IRMRARmerge %>% 
     filter(sex==1 & hv_hiv_circum_pos ==0) %>%
-    calc_cro_rpct(
+    cross_rpct(
       cell_vars = list(v013,v131,v130,v025,v024,v106,v190, total()),
       col_vars = list(hv_hiv_pos),
       weight = wt,

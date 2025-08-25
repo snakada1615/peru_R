@@ -143,7 +143,7 @@ IRdata <- IRdata %>%
 # //EXPERIENCE OF PHYSICAL VIOLENCE (Tables_DV_viol)
 # 	//Experience of physical violence: ever, frequency, and during pregnancy
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_phy, dv_phy_12m, dv_phy_12m_f, dv_phy_preg),
     weight = dwt,
@@ -173,7 +173,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_viol.xls"), sheetName = "Person phy
 # 	**************************************************************************************************
 # //EXPERIENCE OF SEXUAL VIOLENCE
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_sex, dv_sex_12m),
     weight = dwt,
@@ -205,7 +205,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_viol.xls"), sheetName = "Person sex
 # 	**************************************************************************************************
 # 	//Age at first experienced sexual violence
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, marital_2, total()),
     col_vars = list(dv_sex_age_10, dv_sex_age_12, dv_sex_age_15, dv_sex_age_18, dv_sex_age_22 ),
     weight = dwt,
@@ -220,7 +220,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_viol.xls"), sheetName = "Age sexual
 # 	**************************************************************************************************
 # 	//Experience of different forms of violence
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, total()),
     col_vars = list(dv_phy_only, dv_sex_only, dv_phy_sex, dv_phy_sex_any),
     weight = dwt,
@@ -236,7 +236,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_viol.xls"), sheetName = "Type viole
 # 
 # //HELP SEEKING FOR THOSE EXPERIENCE VIOLENCE (Tables_DV_viol)
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_phy_only, dv_sex_only, dv_phy_sex, dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_help_seek),
     weight = dwt,
@@ -266,7 +266,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_viol.xls"), sheetName = "Sources he
 
 # //MARITAL CONTROL (Tables_DV_cntrl)
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_prtnr_jeals, dv_prtnr_accus, dv_prtnr_friends, dv_prtnr_fam, 
                     dv_prtnr_where, dv_prtnr_money, dv_prtnr_cntrl_3, dv_prtnr_cntrl_0),
@@ -356,7 +356,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Prt viol 
 ########
 #combinations of violence (ever by background vars)
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_prtnr_phy, dv_prtnr_sex, dv_prtnr_emot, dv_prtnr_phy_sex, dv_prtnr_phy_sex_emot,
                     dv_prtnr_phy_sex_any, dv_prtnr_phy_sex_emot_any),
@@ -371,7 +371,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Prt viol 
 	
 # //violence by empowerment indicators
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v701, husb_drink, edu_diff, age_diff, dv_prtnr_cntrl_cat, decisions, beating, d121, d129, total()),
     col_vars = list(dv_prtnr_phy, dv_prtnr_sex, dv_prtnr_emot, dv_prtnr_phy_sex, dv_prtnr_phy_sex_emot,
                     dv_prtnr_phy_sex_any, dv_prtnr_phy_sex_emot_any),
@@ -386,7 +386,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Prt viol 
 ########
 # 	//violence by any partner in last 12 months
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_aprtnr_phy_12m, dv_aprtnr_sex_12m, dv_aprtnr_emot_12m, dv_aprtnr_phy_sex_12m, 
                     dv_aprtnr_phy_sex_emot_12m, dv_aprtnr_phy_sex_any_12m, dv_aprtnr_phy_sex_emot_any_12m),
@@ -401,7 +401,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Any prt v
 
 # 	//violence by duration of marriage
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(mar_years, total()),
     col_vars = list(dv_mar_viol_0, dv_mar_viol_2, dv_mar_viol_5, dv_mar_viol_10),
     weight = dwt,
@@ -415,7 +415,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Prt viol 
 
 #//injuries due to spousal violence
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_phy, dv_phy_12m, dv_sex, dv_sex_12m, dv_phy_sex_any, dv_phy_sex_any_12m, total()),
     col_vars = list(dv_prtnr_cuts, dv_prtnr_injury, dv_prtnr_broken, dv_prtnr_injury_any),
     weight = dwt,
@@ -430,7 +430,7 @@ write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Injuries"
 # ********************************************************************************
 # //INITIATE VIOLENCE AGAINST HUSBAND	
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(dv_prtnr_phy, dv_prtnr_phy_12m, dv_age, v025, v024, v502, work, livingchild, v106, v190, total()),
     col_vars = list(dv_abusedhus_phy, dv_abusedhus_phy_12m ),
     weight = dwt,
@@ -443,7 +443,7 @@ table_temp <-  IRdata %>%
 write.xlsx(table_temp, here(chap, "Tables_DV_prtnr.xls"), sheetName = "Violence agst husb by vars", append=TRUE)
 
 table_temp <-  IRdata %>% 
-  calc_cro_rpct(
+  cross_rpct(
     cell_vars = list(v701, husb_drink, edu_diff, age_diff, dv_prtnr_cntrl_cat, decisions, beating, d121, d129, total()),
     col_vars = list(dv_abusedhus_phy, dv_abusedhus_phy_12m ),
     weight = dwt,
