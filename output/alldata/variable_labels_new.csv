@@ -1,0 +1,787 @@
+variable,label.x,label.y,grp1,grp2
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_place,Live births by place of delivery,Live births by place of delivery,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pltype,Live births by type of health facility,Live births by type of health facility,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pv,Person providing assistance during delivery,Person providing assistance during delivery,Caring,delivery
+rh_del_pvskill,Skilled assistance during delivery,Skilled assistance during delivery,Caring,delivery
+rh_del_pvskill,Skilled assistance during delivery,Skilled assistance during delivery,Caring,delivery
+rh_del_pvskill,Skilled assistance during delivery,Skilled assistance during delivery,Caring,delivery
+rh_del_pvskill,Skilled assistance during delivery,Skilled assistance during delivery,Caring,delivery
+rh_del_pvskill,Skilled assistance during delivery,Skilled assistance during delivery,Caring,delivery
+rh_del_ces,Live births delivered by Caesarean,Live births delivered by Caesarean,Caring,delivery
+rh_del_cestime,Timing of decision to have Caesarean,Timing of decision to have Caesarean,Caring,delivery
+rh_del_cestime,Timing of decision to have Caesarean,Timing of decision to have Caesarean,Caring,delivery
+rh_del_cestime,Timing of decision to have Caesarean,Timing of decision to have Caesarean,Caring,delivery
+rh_del_cestime,Timing of decision to have Caesarean,Timing of decision to have Caesarean,Caring,delivery
+rh_del_cestime,Timing of decision to have Caesarean,Timing of decision to have Caesarean,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+rh_del_stay,Duration of stay following recent birth,Duration of stay following recent birth,Caring,delivery
+year,Year,Year,NA,NA
+age,date of interview (cmc),date of interview (cmc),NA,NA
+v001,cluster number,cluster number,NA,NA
+v002,household number,household number,NA,NA
+v003,respondent's line number,respondent's line number,NA,NA
+v005,sample weight,sample weight,NA,NA
+v013,age 5-year groups,age 5-year groups,NA,NA
+v022,sample stratum number,sample stratum number,NA,NA
+v025,type of place of residence,type of place of residence,NA,NA
+v026,de facto place of residence,de facto place of residence,NA,NA
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_type,type of toilet facility,type of toilet facility,HealthEnv,toilet
+ph_sani_improve,Improved sanitation,Improved sanitation,HealthEnv,toilet
+ph_sani_improve,Improved sanitation,Improved sanitation,HealthEnv,toilet
+ph_sani_improve,Improved sanitation,Improved sanitation,HealthEnv,toilet
+ph_sani_improve,Improved sanitation,Improved sanitation,HealthEnv,toilet
+ph_sani_improve,Improved sanitation,Improved sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_basic,Basic or limited sanitation,Basic or limited sanitation,HealthEnv,toilet
+ph_sani_location,NA,NA,HealthEnv,toilet
+ph_sani_location,NA,NA,HealthEnv,toilet
+ph_wtr_trt_boil,Treated water by boiling before drinking,Treated water by boiling before drinking,HealthEnv,toilet
+ph_wtr_trt_chlor,Treated water by adding bleach or chlorine before drinking,Treated water by adding bleach or chlorine before drinking,HealthEnv,water
+ph_wtr_trt_cloth,Treated water by straining through cloth before drinking,Treated water by straining through cloth before drinking,HealthEnv,water
+ph_wtr_trt_filt,"Treated water by ceramic, sand, or other filter before) drinking","Treated water by ceramic, sand, or other filter before) drinking",HealthEnv,water
+ph_wtr_trt_solar,Treated water by solar disinfection,Treated water by solar disinfection,HealthEnv,water
+ph_wtr_trt_stand,Treated water by letting stand and settle before drinking,Treated water by letting stand and settle before drinking,HealthEnv,water
+ph_wtr_trt_other,Treated water by other means before drinking,Treated water by other means before drinking,HealthEnv,water
+ph_wtr_trt_none,Did not treat water before drinking,Did not treat water before drinking,HealthEnv,water
+ph_wtr_trt_none,Did not treat water before drinking,Did not treat water before drinking,HealthEnv,water
+ph_wtr_trt_none,Did not treat water before drinking,Did not treat water before drinking,HealthEnv,water
+ph_wtr_trt_appr,Appropriately treated water before drinking,Appropriately treated water before drinking,HealthEnv,water
+ph_wtr_time,Round trip time to obtain water,Round trip time to obtain water,HealthEnv,water
+ph_wtr_time,Round trip time to obtain water,Round trip time to obtain water,HealthEnv,water
+ph_wtr_time,Round trip time to obtain water,Round trip time to obtain water,HealthEnv,water
+ph_wtr_time,Round trip time to obtain water,Round trip time to obtain water,HealthEnv,water
+ph_wtr_time,Round trip time to obtain water,Round trip time to obtain water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_source,Source of drinking water,Source of drinking water,HealthEnv,water
+ph_wtr_improve,Improved Water Source,Improved Water Source,HealthEnv,water
+ph_wtr_improve,Improved Water Source,Improved Water Source,HealthEnv,water
+ph_wtr_improve,Improved Water Source,Improved Water Source,HealthEnv,water
+ph_wtr_improve,Improved Water Source,Improved Water Source,HealthEnv,water
+ph_wtr_basic,Basic or limited water services,Basic or limited water services,HealthEnv,water
+ph_wtr_basic,Basic or limited water services,Basic or limited water services,HealthEnv,water
+ph_wtr_basic,Basic or limited water services,Basic or limited water services,HealthEnv,water
+ph_wtr_basic,Basic or limited water services,Basic or limited water services,HealthEnv,water
+ph_wtr_basic,Basic or limited water services,Basic or limited water services,HealthEnv,water
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_stat,current marital status,current marital status,Demographic,familyStructure
+ms_mar_union,Currently in union,Currently in union,Demographic,familyStructure
+ms_mar_union,Currently in union,Currently in union,Demographic,familyStructure
+ms_mar_union,Currently in union,Currently in union,Demographic,familyStructure
+ms_mar_never,Never in union,Never in union,Demographic,familyStructure
+ms_mar_never,Never in union,Never in union,Demographic,familyStructure
+ms_mar_never,Never in union,Never in union,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_num,Number of co-wives,Number of co-wives,Demographic,familyStructure
+ms_cowives_any,One or more co-wives,One or more co-wives,Demographic,familyStructure
+ms_cowives_any,One or more co-wives,One or more co-wives,Demographic,familyStructure
+ms_cowives_any,One or more co-wives,One or more co-wives,Demographic,familyStructure
+ms_cowives_any,One or more co-wives,One or more co-wives,Demographic,familyStructure
+ms_afm_15,First marriage by age 15,First marriage by age 15,Demographic,reproductive health
+ms_afm_18,First marriage by age 18,First marriage by age 18,Demographic,reproductive health
+ms_afm_20,First marriage by age 20,First marriage by age 20,Demographic,reproductive health
+ms_afm_22,First marriage by age 22,First marriage by age 22,Demographic,reproductive health
+ms_afm_25,First marriage by age 25,First marriage by age 25,Demographic,reproductive health
+ms_age,NA,NA,Demographic,reproductive health
+ms_sex_never,Never had sex,Never had sex,Demographic,reproductive health
+ms_afs_15,First sex by age 15,First sex by age 15,Demographic,reproductive health
+ms_afs_18,First sex by age 18,First sex by age 18,Demographic,reproductive health
+ms_afs_20,First sex by age 20,First sex by age 20,Demographic,reproductive health
+ms_afs_22,First sex by age 22,First sex by age 22,Demographic,reproductive health
+ms_afs_25,First sex by age 25,First sex by age 25,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+ms_sex_recent,Recent sexual activity,Recent sexual activity,Demographic,reproductive health
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_edu,Highest level of schooling attended or completed,Highest level of schooling attended or completed,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr_cats,Level of literacy,Level of literacy,Demographic,education
+rc_litr,Literate - higher than secondary or can read part or whole sentence,Literate,Demographic,education
+rc_media_newsp,Reads a newspaper at least once a week,Reads a newspaper at least once a week,Demographic,education
+rc_media_tv,Watches television at least once a week,Watches television at least once a week,Demographic,education
+rc_media_radio,Listens to radio at least once a week,Listens to radio at least once a week,Demographic,education
+rc_media_radio,Listens to radio at least once a week,Listens to radio at least once a week,Demographic,education
+rc_media_allthree,Accesses to all three media at least once a week,Accesses to all three media at least once a week,Demographic,education
+rc_media_none,Accesses none of the three media at least once a week,Accesses none of the three media at least once a week,Demographic,education
+rc_intr_ever,Ever used the internet,NA,NA,NA
+rc_intr_use12mo,Used the internet in the past 12 months,NA,NA,NA
+rc_intr_usefreq,Internet use frequency in the past month - among users in the past 12 months,NA,NA,NA
+rc_empl,Employment status,Employment status,Demographic,occupation
+rc_empl,Employment status,Employment status,Demographic,occupation
+rc_empl,Employment status,Employment status,Demographic,occupation
+rc_empl,Employment status,Employment status,Demographic,occupation
+rc_empl,Employment status,Employment status,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_occup,Occupation among those employed in the past 12 months,Occupation among those employed in the past 12 months,Demographic,occupation
+rc_empl_type,Type of employer among those employed in the past 12 months,Type of employer among those employed in the past 12 months,Demographic,occupation
+rc_empl_type,Type of employer among those employed in the past 12 months,Type of employer among those employed in the past 12 months,Demographic,occupation
+rc_empl_type,Type of employer among those employed in the past 12 months,Type of employer among those employed in the past 12 months,Demographic,occupation
+rc_empl_type,Type of employer among those employed in the past 12 months,Type of employer among those employed in the past 12 months,Demographic,occupation
+rc_empl_type,Type of employer among those employed in the past 12 months,Type of employer among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_earn,Type of earnings among those employed in the past 12 months,Type of earnings among those employed in the past 12 months,Demographic,occupation
+rc_empl_cont,Continuity of employment among those employed in the past 12 months,Continuity of employment among those employed in the past 12 months,Demographic,occupation
+rc_empl_cont,Continuity of employment among those employed in the past 12 months,Continuity of employment among those employed in the past 12 months,Demographic,occupation
+rc_empl_cont,Continuity of employment among those employed in the past 12 months,Continuity of employment among those employed in the past 12 months,Demographic,occupation
+rc_empl_cont,Continuity of employment among those employed in the past 12 months,Continuity of employment among those employed in the past 12 months,Demographic,occupation
+rc_empl_cont,Continuity of employment among those employed in the past 12 months,Continuity of employment among those employed in the past 12 months,Demographic,occupation
+rc_agri,Work in agriculture in the past 12 months,NA,Demographic,occupation
+rc_agri,Work in agriculture in the past 12 months,NA,Demographic,occupation
+rc_hins_ss,Health insurance coverage - social security,Health insurance coverage - social security,Demographic,insurance
+rc_hins_ss,Health insurance coverage - social security,Health insurance coverage - social security,Demographic,insurance
+rc_hins_empl,Health insurance coverage - other employer-based insurance,Health insurance coverage - other employer-based insurance,Demographic,insurance
+rc_hins_empl,Health insurance coverage - other employer-based insurance,Health insurance coverage - other employer-based insurance,Demographic,insurance
+rc_hins_comm,Health insurance coverage - mutual health org. or community-based insurance,Health insurance coverage - mutual health org. or community-based insurance,Demographic,insurance
+rc_hins_comm,Health insurance coverage - mutual health org. or community-based insurance,Health insurance coverage - mutual health org. or community-based insurance,Demographic,insurance
+rc_hins_priv,Health insurance coverage - privately purchased commercial insurance,Health insurance coverage - privately purchased commercial insurance,Demographic,insurance
+rc_hins_other,Health insurance coverage - other type of insurance,Health insurance coverage - other type of insurance,Demographic,insurance
+rc_hins_any,Have any health insurance,Have any health insurance,Demographic,insurance
+rc_tobc_cig,Smokes cigarettes,Smokes cigarettes,Demographic,smoking
+rc_tobc_other,Smokes other type of tobacco,Smokes other type of tobacco,Demographic,smoking
+rc_tobc_other,Smokes other type of tobacco,Smokes other type of tobacco,Demographic,smoking
+rc_tobc_smk_any,Smokes any type of tobacco,Smokes any type of tobacco,Demographic,smoking
+rc_tobc_snuffn,Uses snuff smokeless tobacco by nose,Uses snuff smokeless tobacco by nose,Demographic,smoking
+rc_tobc_snuffn,Uses snuff smokeless tobacco by nose,Uses snuff smokeless tobacco by nose,Demographic,smoking
+rc_tobc_chew,Chews tobacco,Chews tobacco,Demographic,smoking
+rc_tobc_chew,Chews tobacco,Chews tobacco,Demographic,smoking
+v024,region,region,NA,NA
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pv,Person providing assistance during ANC,Person providing assistance during ANC,Caring,ANC
+rh_anc_pvskill,Skilled assistance during ANC,Skilled assistance during ANC,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_numvs,Number of ANC visits,Number of ANC visits,Caring,ANC
+rh_anc_4vs,Attended 4+ ANC visits,Attended 4+ ANC visits,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_moprg,Number of months pregnant at time of first ANC visit,Number of months pregnant at time of first ANC visit,Caring,ANC
+rh_anc_4mo,Attended ANC <4 months of pregnancy,Attended ANC <4 months of pregnancy,Caring,ANC
+rh_anc_median,Total- Median months pregnant at first visit,Total- Median months pregnant at first visit,Caring,ANC
+rh_anc_median,Total- Median months pregnant at first visit,Total- Median months pregnant at first visit,Caring,ANC
+rh_anc_median,Total- Median months pregnant at first visit,Total- Median months pregnant at first visit,Caring,ANC
+rh_anc_iron,Took iron tablet/syrup during pregnancy of last birth,Took iron tablet/syrup during pregnancy of last birth,Caring,ANC
+rh_anc_parast,Took intestinal parasite drugs during pregnancy of last birth,Took intestinal parasite drugs during pregnancy of last birth,Caring,ANC
+rh_anc_prgcomp,Informed of pregnancy complications during ANC visit,Informed of pregnancy complications during ANC visit,Caring,ANC
+rh_anc_prgcomp,Informed of pregnancy complications during ANC visit,Informed of pregnancy complications during ANC visit,Caring,ANC
+rh_anc_bldpres,Blood pressure was taken during ANC visit,Blood pressure was taken during ANC visit,Caring,ANC
+rh_anc_bldpres,Blood pressure was taken during ANC visit,Blood pressure was taken during ANC visit,Caring,ANC
+rh_anc_urine,Urine sample was taken during ANC visit,Urine sample was taken during ANC visit,Caring,ANC
+rh_anc_urine,Urine sample was taken during ANC visit,Urine sample was taken during ANC visit,Caring,ANC
+rh_anc_bldsamp,Blood sample was taken during ANC visit,Blood sample was taken during ANC visit,Caring,ANC
+rh_anc_bldsamp,Blood sample was taken during ANC visit,Blood sample was taken during ANC visit,Caring,ANC
+rh_anc_toxinj,Received 2+ tetanus injections during last pregnancy,Received 2+ tetanus injections during last pregnancy,Caring,ANC
+rh_anc_neotet,Protected against neonatal tetanus,Protected against neonatal tetanus,Caring,ANC
+rh_prob_permit,Problem health care access: permission to go,Problem health care access: permission to go,Caring,healthAccess
+rh_prob_money,Problem health care access: getting money,Problem health care access: getting money,Caring,healthAccess
+rh_prob_dist,Problem health care access: distance to facility,Problem health care access: distance to facility,Caring,healthAccess
+rh_prob_alone,Problem health care access: not wanting to go alone,Problem health care access: not wanting to go alone,Caring,healthAccess
+rh_prob_minone,At least one problem in accessing health care,At least one problem in accessing health care,Caring,healthAccess
+ch_size_birth,Size of child at birth as reported by mother,Size of child at birth as reported by mother,Outcome,outcome
+ch_size_birth,Size of child at birth as reported by mother,Size of child at birth as reported by mother,Outcome,outcome
+ch_size_birth,Size of child at birth as reported by mother,Size of child at birth as reported by mother,Outcome,outcome
+ch_size_birth,Size of child at birth as reported by mother,Size of child at birth as reported by mother,Outcome,outcome
+ch_size_birth,Size of child at birth as reported by mother,Size of child at birth as reported by mother,Outcome,outcome
+ch_report_bw,Has a reported birth weight,Has a reported birth weight,Outcome,outcome
+ch_below_2p5,Birth weight less than 2.5 kg,Birth weight less than 2.5 kg,Outcome,outcome
+ch_below_2p5,Birth weight less than 2.5 kg,Birth weight less than 2.5 kg,Outcome,outcome
+ch_ari,ARI symptoms in the 2 weeks before the survey,ARI symptoms in the 2 weeks before the survey,HealthEnv,ARI
+ch_ari_care,Advice or treatment sought for ARI symptoms,Advice or treatment sought for ARI symptoms,HealthEnv,ARI
+ch_ari_care,Advice or treatment sought for ARI symptoms,Advice or treatment sought for ARI symptoms,HealthEnv,ARI
+ch_ari_care_day,Advice or treatment sought for ARI symptoms on the same or next day,Advice or treatment sought for ARI symptoms on the same or next day,HealthEnv,ARI
+ch_ari_care_day,Advice or treatment sought for ARI symptoms on the same or next day,Advice or treatment sought for ARI symptoms on the same or next day,HealthEnv,ARI
+ch_ari_govh,ARI treatment sought from government hospital among children with ARI,ARI treatment sought from government hospital among children with ARI,HealthEnv,ARI
+ch_ari_govh,ARI treatment sought from government hospital among children with ARI,ARI treatment sought from government hospital among children with ARI,HealthEnv,ARI
+ch_ari_govh_trt,ARI treatment sought from government hospital among children with ARI that sought treatment,ARI treatment sought from government hospital among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_govh_trt,ARI treatment sought from government hospital among children with ARI that sought treatment,ARI treatment sought from government hospital among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_govcent,ARI treatment sought from government health center among children with ARI,ARI treatment sought from government health center among children with ARI,HealthEnv,ARI
+ch_ari_govcent,ARI treatment sought from government health center among children with ARI,ARI treatment sought from government health center among children with ARI,HealthEnv,ARI
+ch_ari_govcent_trt,ARI treatment sought from government health center among children with ARI that sought treatment,ARI treatment sought from government health center among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_govcent_trt,ARI treatment sought from government health center among children with ARI that sought treatment,ARI treatment sought from government health center among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pclinc,ARI treatment sought from private hospital/clinic among children with ARI,ARI treatment sought from private hospital/clinic among children with ARI,HealthEnv,ARI
+ch_ari_pclinc,ARI treatment sought from private hospital/clinic among children with ARI,ARI treatment sought from private hospital/clinic among children with ARI,HealthEnv,ARI
+ch_ari_pclinc_trt,ARI treatment sought from private hospital/clinic among children with ARI that sought treatment,ARI treatment sought from private hospital/clinic among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pclinc_trt,ARI treatment sought from private hospital/clinic among children with ARI that sought treatment,ARI treatment sought from private hospital/clinic among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pdoc,ARI treatment sought from private doctor  among children with ARI,ARI treatment sought from private doctor  among children with ARI,HealthEnv,ARI
+ch_ari_pdoc,ARI treatment sought from private doctor  among children with ARI,ARI treatment sought from private doctor  among children with ARI,HealthEnv,ARI
+ch_ari_pdoc_trt,ARI treatment sought from private doctor among children with ARI that sought treatment,ARI treatment sought from private doctor among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pdoc_trt,ARI treatment sought from private doctor among children with ARI that sought treatment,ARI treatment sought from private doctor among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pharm,ARI treatment sought from a pharmacy among children with ARI,ARI treatment sought from a pharmacy among children with ARI,HealthEnv,ARI
+ch_ari_pharm,ARI treatment sought from a pharmacy among children with ARI,ARI treatment sought from a pharmacy among children with ARI,HealthEnv,ARI
+ch_ari_pharm_trt,ARI treatment sought from a pharmacy among children with ARI that sought treatment,ARI treatment sought from a pharmacy among children with ARI that sought treatment,HealthEnv,ARI
+ch_ari_pharm_trt,ARI treatment sought from a pharmacy among children with ARI that sought treatment,ARI treatment sought from a pharmacy among children with ARI that sought treatment,HealthEnv,ARI
+ch_fever,Fever symptoms in the 2 weeks before the survey,Fever symptoms in the 2 weeks before the survey,HealthEnv,ARI
+ch_fev_care,Advice or treatment sought for fever symptoms,Advice or treatment sought for fever symptoms,HealthEnv,ARI
+ch_fev_care,Advice or treatment sought for fever symptoms,Advice or treatment sought for fever symptoms,HealthEnv,ARI
+ch_fev_care_day,Advice or treatment sought for fever symptoms on the same or next day,Advice or treatment sought for fever symptoms on the same or next day,HealthEnv,ARI
+ch_fev_care_day,Advice or treatment sought for fever symptoms on the same or next day,Advice or treatment sought for fever symptoms on the same or next day,HealthEnv,ARI
+ch_diar,Diarrhea in the 2 weeks before the survey,Diarrhea in the 2 weeks before the survey,HealthEnv,Diarrhea
+ch_diar_care,Advice or treatment sought for diarrhea,Advice or treatment sought for diarrhea,HealthEnv,Diarrhea
+ch_diar_care,Advice or treatment sought for diarrhea,Advice or treatment sought for diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_liq,Amount of liquids given for child with diarrhea,Amount of liquids given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_food,Amount of food given for child with diarrhea,Amount of food given for child with diarrhea,HealthEnv,Diarrhea
+ch_diar_ors,Given oral rehydration salts for diarrhea,Given oral rehydration salts for diarrhea,HealthEnv,Diarrhea
+ch_diar_ors,Given oral rehydration salts for diarrhea,Given oral rehydration salts for diarrhea,HealthEnv,Diarrhea
+ch_diar_rhf,Given recommended homemade fluids for diarrhea,Given recommended homemade fluids for diarrhea,HealthEnv,Diarrhea
+ch_diar_rhf,Given recommended homemade fluids for diarrhea,Given recommended homemade fluids for diarrhea,HealthEnv,Diarrhea
+ch_diar_ors_rhf,Given either ORS or RHF for diarrhea,Given either ORS or RHF for diarrhea,HealthEnv,Diarrhea
+ch_diar_ors_rhf,Given either ORS or RHF for diarrhea,Given either ORS or RHF for diarrhea,HealthEnv,Diarrhea
+ch_diar_zinc,Given zinc for diarrhea,Given zinc for diarrhea,HealthEnv,Diarrhea
+ch_diar_zinc,Given zinc for diarrhea,Given zinc for diarrhea,HealthEnv,Diarrhea
+ch_diar_zinc_ors,Given zinc and ORS for diarrhea,Given zinc and ORS for diarrhea,HealthEnv,Diarrhea
+ch_diar_zinc_ors,Given zinc and ORS for diarrhea,Given zinc and ORS for diarrhea,HealthEnv,Diarrhea
+ch_diar_ors_fluid,Given ORS or increased fluids for diarrhea,Given ORS or increased fluids for diarrhea,HealthEnv,Diarrhea
+ch_diar_ors_fluid,Given ORS or increased fluids for diarrhea,Given ORS or increased fluids for diarrhea,HealthEnv,Diarrhea
+ch_diar_ort,Given oral rehydration treatment or increased liquids for diarrhea,Given oral rehydration treatment or increased liquids for diarrhea,HealthEnv,Diarrhea
+ch_diar_ort,Given oral rehydration treatment or increased liquids for diarrhea,Given oral rehydration treatment or increased liquids for diarrhea,HealthEnv,Diarrhea
+ch_diar_ort_feed,Given ORT and continued feeding for diarrhea,Given ORT and continued feeding for diarrhea,HealthEnv,Diarrhea
+ch_diar_ort_feed,Given ORT and continued feeding for diarrhea,Given ORT and continued feeding for diarrhea,HealthEnv,Diarrhea
+ch_diar_antib,Given antibiotic drugs for diarrhea,Given antibiotic drugs for diarrhea,HealthEnv,Diarrhea
+ch_diar_antib,Given antibiotic drugs for diarrhea,Given antibiotic drugs for diarrhea,HealthEnv,Diarrhea
+ch_diar_antim,Given antimotility drugs for diarrhea,Given antimotility drugs for diarrhea,HealthEnv,Diarrhea
+ch_diar_antim,Given antimotility drugs for diarrhea,Given antimotility drugs for diarrhea,HealthEnv,Diarrhea
+ch_diar_intra,Given Intravenous solution for diarrhea,Given Intravenous solution for diarrhea,HealthEnv,Diarrhea
+ch_diar_intra,Given Intravenous solution for diarrhea,Given Intravenous solution for diarrhea,HealthEnv,Diarrhea
+ch_diar_other,Given home remedy or other treatment for diarrhea,Given home remedy or other treatment for diarrhea,HealthEnv,Diarrhea
+ch_diar_other,Given home remedy or other treatment for diarrhea,Given home remedy or other treatment for diarrhea,HealthEnv,Diarrhea
+ch_diar_notrt,No treatment for diarrhea,No treatment for diarrhea,HealthEnv,Diarrhea
+ch_diar_notrt,No treatment for diarrhea,No treatment for diarrhea,HealthEnv,Diarrhea
+ch_diar_govh,Diarrhea treatment sought from government hospital among children with diarrhea,Diarrhea treatment sought from government hospital among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_govh,Diarrhea treatment sought from government hospital among children with diarrhea,Diarrhea treatment sought from government hospital among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_govh_trt,Diarrhea treatment sought from government hospital among children with diarrhea that sought treatment,Diarrhea treatment sought from government hospital among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_govh_trt,Diarrhea treatment sought from government hospital among children with diarrhea that sought treatment,Diarrhea treatment sought from government hospital among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_govh_ors,Diarrhea treatment sought from government hospital among children with diarrhea that received ORS,Diarrhea treatment sought from government hospital among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_govh_ors,Diarrhea treatment sought from government hospital among children with diarrhea that received ORS,Diarrhea treatment sought from government hospital among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_govcent,Diarrhea treatment sought from government health center among children with diarrhea,Diarrhea treatment sought from government health center among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_govcent,Diarrhea treatment sought from government health center among children with diarrhea,Diarrhea treatment sought from government health center among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_govcent_trt,Diarrhea treatment sought from government health center among children with diarrhea that sought treatment,Diarrhea treatment sought from government health center among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_govcent_trt,Diarrhea treatment sought from government health center among children with diarrhea that sought treatment,Diarrhea treatment sought from government health center among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_govcent_ors,Diarrhea treatment sought from government health center among children with diarrhea that received ORS,Diarrhea treatment sought from government health center among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_govcent_ors,Diarrhea treatment sought from government health center among children with diarrhea that received ORS,Diarrhea treatment sought from government health center among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pclinc,Diarrhea treatment sought from private hospital/clinic among children with diarrhea,Diarrhea treatment sought from private hospital/clinic among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pclinc,Diarrhea treatment sought from private hospital/clinic among children with diarrhea,Diarrhea treatment sought from private hospital/clinic among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pclinc_trt,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that sought treatment,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pclinc_trt,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that sought treatment,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pclinc_ors,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that received ORS,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pclinc_ors,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that received ORS,Diarrhea treatment sought from private hospital/clinic among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pdoc,Diarrhea treatment sought from private doctor among children with diarrhea,Diarrhea treatment sought from private doctor among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pdoc,Diarrhea treatment sought from private doctor among children with diarrhea,Diarrhea treatment sought from private doctor among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pdoc_trt,Diarrhea treatment sought from private doctor among children with diarrhea that sought treatment,Diarrhea treatment sought from private doctor among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pdoc_trt,Diarrhea treatment sought from private doctor among children with diarrhea that sought treatment,Diarrhea treatment sought from private doctor among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pdoc_ors,Diarrhea treatment sought from private doctor among children with diarrhea that received ORS,Diarrhea treatment sought from private doctor among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pdoc_ors,Diarrhea treatment sought from private doctor among children with diarrhea that received ORS,Diarrhea treatment sought from private doctor among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pharm,Diarrhea treatment sought from pharmacy among children with diarrhea,Diarrhea treatment sought from pharmacy among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pharm,Diarrhea treatment sought from pharmacy among children with diarrhea,Diarrhea treatment sought from pharmacy among children with diarrhea,HealthEnv,Diarrhea
+ch_diar_pharm_trt,Diarrhea treatment sought from pharmacy among children with diarrhea that sought treatment,Diarrhea treatment sought from pharmacy among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pharm_trt,Diarrhea treatment sought from pharmacy among children with diarrhea that sought treatment,Diarrhea treatment sought from pharmacy among children with diarrhea that sought treatment,HealthEnv,Diarrhea
+ch_diar_pharm_ors,Diarrhea treatment sought from pharmacy among children with diarrhea that received ORS,Diarrhea treatment sought from pharmacy among children with diarrhea that received ORS,HealthEnv,Diarrhea
+ch_diar_pharm_ors,Diarrhea treatment sought from pharmacy among children with diarrhea that received ORS,Diarrhea treatment sought from pharmacy among children with diarrhea that received ORS,HealthEnv,Diarrhea
+v008,date of interview (cmc),date of interview (cmc),NA,NA
+b3,date of birth (cmc),date of birth (cmc),NA,NA
+b9,child lives with whom,child lives with whom,NA,NA
+caseid,case identification,case identification,NA,NA
+bidx,birth column number,birth column number,NA,NA
+age_month,date of interview (cmc),date of interview (cmc),NA,NA
+nt_ch_micro_mp,Children age 6-23 mos given multiple micronutrient powder,Children age 6-23 mos given multiple micronutrient powder,HealthEnv,supplement
+nt_ch_micro_mp,Children age 6-23 mos given multiple micronutrient powder,Children age 6-23 mos given multiple micronutrient powder,HealthEnv,supplement
+nt_ch_micro_iron,Children age 6-59 mos given iron supplements,Children age 6-59 mos given iron supplements,HealthEnv,supplement
+nt_ch_micro_iron,Children age 6-59 mos given iron supplements,Children age 6-59 mos given iron supplements,HealthEnv,supplement
+nt_ch_micro_vas,Children age 6-59 mos given Vit. A supplements,Children age 6-59 mos given Vit. A supplements,HealthEnv,supplement
+nt_ch_micro_vas,Children age 6-59 mos given Vit. A supplements,Children age 6-59 mos given Vit. A supplements,HealthEnv,supplement
+nt_ch_micro_dwm,Children age 6-59 mos given deworming medication,Children age 6-59 mos given deworming medication,HealthEnv,supplement
+nt_ch_micro_dwm,Children age 6-59 mos given deworming medication,Children age 6-59 mos given deworming medication,HealthEnv,supplement
+nt_ch_micro_iod,Children age 6-59 mos live in hh with iodized salt,Children age 6-59 mos live in hh with iodized salt,HealthEnv,supplement
+nt_ch_micro_iod,Children age 6-59 mos live in hh with iodized salt,Children age 6-59 mos live in hh with iodized salt,HealthEnv,supplement
+nt_ch_food_ther,Children age 6-35 mos given therapeutic food (var missing),NA,Food,supplement
+nt_ch_food_ther,Children age 6-35 mos given therapeutic food (var missing),NA,Food,supplement
+nt_ch_food_supp,Children age 6-35 mos given supplemental food (var missing),NA,Food,supplement
+nt_ch_food_supp,Children age 6-35 mos given supplemental food (var missing),NA,Food,supplement
+nt_bf_ever,Ever breastfed - last-born in the past 2 years,Ever breastfed - last-born in the past 2 years,Food,breastfeed
+nt_bf_ever,Ever breastfed - last-born in the past 2 years,Ever breastfed - last-born in the past 2 years,Food,breastfeed
+nt_bf_start_1hr,Started breastfeeding within one hour of birth - last-born in the past 2 years,Started breastfeeding within one hour of birth - last-born in the past 2 years,Food,breastfeed
+nt_bf_start_1hr,Started breastfeeding within one hour of birth - last-born in the past 2 years,Started breastfeeding within one hour of birth - last-born in the past 2 years,Food,breastfeed
+nt_bf_start_1day,Started breastfeeding within one day of birth - last-born in the past 2 years,Started breastfeeding within one day of birth - last-born in the past 2 years,Food,breastfeed
+nt_bf_start_1day,Started breastfeeding within one day of birth - last-born in the past 2 years,Started breastfeeding within one day of birth - last-born in the past 2 years,Food,breastfeed
+nt_bf_prelac,Received a prelacteal feed - last-born in the past 2 years ever breast fed (with birth record) - Not applicable (m55 missing),NA,Food,breastfeed
+nt_bf_prelac,Received a prelacteal feed - last-born in the past 2 years ever breast fed (with birth record) - Not applicable (m55 missing),NA,Food,breastfeed
+nt_bf_prelac_noBirthRecord,Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data),Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data),Food,breastfeed
+nt_bf_prelac_noBirthRecord,Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data),Received a prelacteal feed - last-born in the past 2 years ever breast fed (without birth record data),Food,breastfeed
+nt_bottle,Drank from a bottle with a nipple yesterday - under 2 years,Drank from a bottle with a nipple yesterday - under 2 years,Food,breastfeed
+nt_bf_curr,Currently breastfeeding - last-born under 2 years,Currently breastfeeding - last-born under 2 years,Food,breastfeed
+nt_bf_curr,Currently breastfeeding - last-born under 2 years,Currently breastfeeding - last-born under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_bf_status,Breastfeeding status for last-born child under 2 years,Breastfeeding status for last-born child under 2 years,Food,breastfeed
+nt_ebf,Exclusively breastfed - last-born under 6 months,Exclusively breastfed - last-born under 6 months,Food,breastfeed
+nt_ebf,Exclusively breastfed - last-born under 6 months,Exclusively breastfed - last-born under 6 months,Food,breastfeed
+nt_predo_bf,Predominantly breastfed - last-born under 6 months,Predominantly breastfed - last-born under 6 months,Food,breastfeed
+nt_predo_bf,Predominantly breastfed - last-born under 6 months,Predominantly breastfed - last-born under 6 months,Food,breastfeed
+nt_ageapp_bf,Age-appropriately breastfed - last-born under 2 years,Age-appropriately breastfed - last-born under 2 years,Food,breastfeed
+nt_food_bf,"Introduced to solid, semi-solid, or soft foods - last-born 6-8 months","Introduced to solid, semi-solid, or soft foods - last-born 6-8 months",Food,breastfeed
+nt_food_bf,"Introduced to solid, semi-solid, or soft foods - last-born 6-8 months","Introduced to solid, semi-solid, or soft foods - last-born 6-8 months",Food,breastfeed
+nt_bf_cont_1yr,Continuing breastfeeding at 1 year (12-15 months) - last-born under 2 years,Continuing breastfeeding at 1 year (12-15 months) - last-born under 2 years,Food,breastfeed
+nt_bf_cont_1yr,Continuing breastfeeding at 1 year (12-15 months) - last-born under 2 years,Continuing breastfeeding at 1 year (12-15 months) - last-born under 2 years,Food,breastfeed
+nt_bf_cont_2yr,Continuing breastfeeding at 2 year (20-23 months) - last-born under 2 years,Continuing breastfeeding at 2 year (20-23 months) - last-born under 2 years,Food,breastfeed
+nt_bf_cont_2yr,Continuing breastfeeding at 2 year (20-23 months) - last-born under 2 years,Continuing breastfeeding at 2 year (20-23 months) - last-born under 2 years,Food,breastfeed
+nt_formula,Child given infant formula in day/night before survey - last-born under 2 years,Child given infant formula in day/night before survey - last-born under 2 years,Food,breastfeed
+nt_milk,Child given other milk in day/night before survey- last-born under 2 years,Child given other milk in day/night before survey- last-born under 2 years,Food,breastfeed
+nt_liquids,Child given other liquids in day/night before survey- last-born under 2 years,Child given other liquids in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_bbyfood,Child given fortified baby food in day/night before survey- last-born under 2 years,Child given fortified baby food in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_bbyfood,Child given fortified baby food in day/night before survey- last-born under 2 years,Child given fortified baby food in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_grains,Child given grains in day/night before survey- last-born under 2 years,Child given grains in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_vita,Child given vitamin A rich food in day/night before survey- last-born under 2 years,Child given vitamin A rich food in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_frtveg,Child given other fruits or vegetables in day/night before survey- last-born under 2 years,Child given other fruits or vegetables in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_root,Child given roots or tubers in day/night before survey- last-born under 2 years,Child given roots or tubers in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_nuts,Child given legumes or nuts in day/night before survey- last-born under 2 years,Child given legumes or nuts in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_meatfish,"Child given meat, fish, shellfish, or poultry in day/night before survey- last-born under 2 years","Child given meat, fish, shellfish, or poultry in day/night before survey- last-born under 2 years",Food,foodGroup
+nt_meatfish,"Child given meat, fish, shellfish, or poultry in day/night before survey- last-born under 2 years","Child given meat, fish, shellfish, or poultry in day/night before survey- last-born under 2 years",Food,foodGroup
+nt_eggs,Child given eggs in day/night before survey- last-born under 2 years,Child given eggs in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_dairy,"Child given cheese, yogurt, or other milk products in day/night before survey- last-born under 2 years","Child given cheese, yogurt, or other milk products in day/night before survey- last-born under 2 years",Food,foodGroup
+nt_solids,Child given any solid or semisolid food in day/night before survey- last-born under 2 years,Child given any solid or semisolid food in day/night before survey- last-born under 2 years,Food,foodGroup
+nt_fed_milk,Child given milk or milk products- last-born 6-23 months,Child given milk or milk products- last-born 6-23 months,Food,foodGroup
+nt_mdd,"Child with minimum dietary diversity, 5 out of 8 food groups- last-born 6-23 months","Child with minimum dietary diversity, 5 out of 8 food groups- last-born 6-23 months",Food,dietScore
+nt_mdd,"Child with minimum dietary diversity, 5 out of 8 food groups- last-born 6-23 months","Child with minimum dietary diversity, 5 out of 8 food groups- last-born 6-23 months",Food,dietScore
+nt_mmf,Child with minimum meal frequency- last-born 6-23 months,Child with minimum meal frequency- last-born 6-23 months,Food,dietScore
+nt_mmf,Child with minimum meal frequency- last-born 6-23 months,Child with minimum meal frequency- last-born 6-23 months,Food,dietScore
+nt_mad,Child with minimum acceptable diet- last-born 6-23 months,Child with minimum acceptable diet- last-born 6-23 months,Food,dietScore
+nt_mad,Child with minimum acceptable diet- last-born 6-23 months,Child with minimum acceptable diet- last-born 6-23 months,Food,dietScore
+nt_ch_micro_vaf,Youngest children age 6-23 mos living with mother given Vit A rich food,Youngest children age 6-23 mos living with mother given Vit A rich food,Food,foodGroup
+nt_ch_micro_vaf,Youngest children age 6-23 mos living with mother given Vit A rich food,Youngest children age 6-23 mos living with mother given Vit A rich food,Food,foodGroup
+nt_ch_micro_irf,Youngest children age 6-23 mos living with mother given iron rich food,Youngest children age 6-23 mos living with mother given iron rich food,Food,foodGroup
+nt_ch_micro_irf,Youngest children age 6-23 mos living with mother given iron rich food,Youngest children age 6-23 mos living with mother given iron rich food,Food,foodGroup
+b4,sex of child,sex of child,NA,NA
+v106,highest educational level,highest educational level,NA,NA
+v190,wealth index,wealth index,NA,NA
+nt_ch_sev_stunt,Severely stunted child under 5 years,Severely stunted child under 5 years,Outcome,outcome
+nt_ch_stunt,Stunted child under 5 years,Stunted child under 5 years,Outcome,outcome
+nt_ch_mean_haz,NA,NA,Outcome,outcome
+nt_ch_mean_haz,NA,NA,Outcome,outcome
+nt_ch_mean_haz,NA,NA,Outcome,outcome
+nt_ch_mean_haz,NA,NA,Outcome,outcome
+nt_ch_haz,Height-for-age z-score (haz) for children under 5 years,Height-for-age z-score (haz) for children under 5 years,Outcome,outcome
+nt_ch_sev_wast,Severely wasted child under 5 years,Severely wasted child under 5 years,Outcome,outcome
+nt_ch_wast,Wasted child under 5 years,Wasted child under 5 years,Outcome,outcome
+nt_ch_ovwt_ht,Overweight for height child under 5 years,Overweight for height child under 5 years,Outcome,outcome
+nt_ch_mean_whz,NA,NA,Outcome,outcome
+nt_ch_mean_whz,NA,NA,Outcome,outcome
+nt_ch_mean_whz,NA,NA,Outcome,outcome
+nt_ch_mean_whz,NA,NA,Outcome,outcome
+nt_ch_whz,Weight-for-height z-score (whz) for children under 5 years,Weight-for-height z-score (whz) for children under 5 years,Outcome,outcome
+nt_ch_sev_underwt,Severely underweight child under 5 years,Severely underweight child under 5 years,Outcome,outcome
+nt_ch_underwt,Underweight child under 5 years,Underweight child under 5 years,Outcome,outcome
+nt_ch_ovwt_age,Overweight for age child under 5 years,Overweight for age child under 5 years,Outcome,outcome
+nt_ch_mean_waz,NA,NA,Outcome,outcome
+nt_ch_mean_waz,NA,NA,Outcome,outcome
+nt_ch_mean_waz,NA,NA,Outcome,outcome
+nt_ch_mean_waz,NA,NA,Outcome,outcome
+nt_ch_any_anem,Any anemia - child 6-59 months,Any anemia - child 6-59 months,Outcome,outcome
+nt_ch_any_anem,Any anemia - child 6-59 months,Any anemia - child 6-59 months,Outcome,outcome
+nt_ch_mild_anem,Mild anemia - child 6-59 months,Mild anemia - child 6-59 months,Outcome,outcome
+nt_ch_mod_anem,Moderate anemia - child 6-59 months,Moderate anemia - child 6-59 months,Outcome,outcome
+nt_ch_sev_anem,Severe anemia - child 6-59 months,Severe anemia - child 6-59 months,Outcome,outcome
+nt_ch_sev_anem,Severe anemia - child 6-59 months,Severe anemia - child 6-59 months,Outcome,outcome
+hv024,region,region,NA,NA
+hc1,age in months,age in months,NA,NA
+hc27,sex,sex,NA,NA
+hv270,wealth index,wealth index,NA,NA
+hv103,slept last night,slept last night,NA,NA
+ch_bcg_either,BCG vaccination according to either source,BCG vaccination according to either source,HealthEnv,vaccination
+ch_bcg_moth,BCG vaccination according to mother,BCG vaccination according to mother,HealthEnv,vaccination
+ch_bcg_card,BCG vaccination according to card,BCG vaccination according to card,HealthEnv,vaccination
+ch_pent1_either,Pentavalent 1st dose vaccination according to either source,Pentavalent 1st dose vaccination according to either source,HealthEnv,vaccination
+ch_pent2_either,Pentavalent 2nd dose vaccination according to either source,Pentavalent 2nd dose vaccination according to either source,HealthEnv,vaccination
+ch_pent3_either,Pentavalent 3rd dose vaccination according to either source,Pentavalent 3rd dose vaccination according to either source,HealthEnv,vaccination
+ch_pent1_moth,Pentavalent 1st dose vaccination according to mother,Pentavalent 1st dose vaccination according to mother,HealthEnv,vaccination
+ch_pent2_moth,Pentavalent 2nd dose vaccination according to mother,Pentavalent 2nd dose vaccination according to mother,HealthEnv,vaccination
+ch_pent3_moth,Pentavalent 3rd dose vaccination according to mother,Pentavalent 3rd dose vaccination according to mother,HealthEnv,vaccination
+ch_pent1_card,Pentavalent 1st dose vaccination according to card,Pentavalent 1st dose vaccination according to card,HealthEnv,vaccination
+ch_pent2_card,Pentavalent 2nd dose vaccination according to card,Pentavalent 2nd dose vaccination according to card,HealthEnv,vaccination
+ch_pent3_card,Pentavalent 3rd dose vaccination according to card,Pentavalent 3rd dose vaccination according to card,HealthEnv,vaccination
+ch_polio0_either,Polio at birth vaccination according to either source,Polio at birth vaccination according to either source,HealthEnv,vaccination
+ch_polio0_either,Polio at birth vaccination according to either source,Polio at birth vaccination according to either source,HealthEnv,vaccination
+ch_polio1_either,Polio 1st dose vaccination according to either source,Polio 1st dose vaccination according to either source,HealthEnv,vaccination
+ch_polio2_either,Polio 2nd dose vaccination according to either source,Polio 2nd dose vaccination according to either source,HealthEnv,vaccination
+ch_polio3_either,Polio 3rd dose vaccination according to either source,Polio 3rd dose vaccination according to either source,HealthEnv,vaccination
+ch_polio0_moth,Polio at birth vaccination according to mother,Polio at birth vaccination according to mother,HealthEnv,vaccination
+ch_polio1_moth,Polio 1st dose vaccination according to mother,Polio 1st dose vaccination according to mother,HealthEnv,vaccination
+ch_polio2_moth,Polio 2nd dose vaccination according to mother,Polio 2nd dose vaccination according to mother,HealthEnv,vaccination
+ch_polio3_moth,Polio 3rd dose vaccination according to mother,Polio 3rd dose vaccination according to mother,HealthEnv,vaccination
+ch_polio0_card,Polio at birth vaccination according to card,Polio at birth vaccination according to card,HealthEnv,vaccination
+ch_polio1_card,Polio 1st dose vaccination according to card,Polio 1st dose vaccination according to card,HealthEnv,vaccination
+ch_polio2_card,Polio 2nd dose vaccination according to card,Polio 2nd dose vaccination according to card,HealthEnv,vaccination
+ch_polio3_card,Polio 3rd dose vaccination according to card,Polio 3rd dose vaccination according to card,HealthEnv,vaccination
+ch_pneumo1_either,Pneumococcal 1st dose vaccination according to either source,Pneumococcal 1st dose vaccination according to either source,HealthEnv,vaccination
+ch_pneumo2_either,Pneumococcal 2nd dose vaccination according to either source,Pneumococcal 2nd dose vaccination according to either source,HealthEnv,vaccination
+ch_pneumo3_either,Pneumococcal 3rd dose vaccination according to either source,Pneumococcal 3rd dose vaccination according to either source,HealthEnv,vaccination
+ch_pneumo1_moth,Pneumococcal 1st dose vaccination according to mother,Pneumococcal 1st dose vaccination according to mother,HealthEnv,vaccination
+ch_pneumo2_moth,Pneumococcal 2nd dose vaccination according to mother,Pneumococcal 2nd dose vaccination according to mother,HealthEnv,vaccination
+ch_pneumo3_moth,Pneumococcal 3rd dose vaccination according to mother,Pneumococcal 3rd dose vaccination according to mother,HealthEnv,vaccination
+ch_pneumo1_card,Pneumococcal 1st dose vaccination according to card,Pneumococcal 1st dose vaccination according to card,HealthEnv,vaccination
+ch_pneumo2_card,Pneumococcal 2nd dose vaccination according to card,Pneumococcal 2nd dose vaccination according to card,HealthEnv,vaccination
+ch_pneumo3_card,Pneumococcal 3rd dose vaccination according to card,Pneumococcal 3rd dose vaccination according to card,HealthEnv,vaccination
+ch_rotav1_either,Rotavirus 1st dose vaccination according to either source,Rotavirus 1st dose vaccination according to either source,HealthEnv,vaccination
+ch_rotav2_either,Rotavirus 2nd dose vaccination according to either source,Rotavirus 2nd dose vaccination according to either source,HealthEnv,vaccination
+ch_rotav3_either,Rotavirus 3rd dose vaccination according to either source,Rotavirus 3rd dose vaccination according to either source,HealthEnv,vaccination
+ch_rotav1_moth,Rotavirus 1st dose vaccination according to mother,Rotavirus 1st dose vaccination according to mother,HealthEnv,vaccination
+ch_rotav2_moth,Rotavirus 2nd dose vaccination according to mother,Rotavirus 2nd dose vaccination according to mother,HealthEnv,vaccination
+ch_rotav3_moth,Rotavirus 3rd dose vaccination according to mother,Rotavirus 3rd dose vaccination according to mother,HealthEnv,vaccination
+ch_rotav1_card,Rotavirus 1st dose vaccination according to card,Rotavirus 1st dose vaccination according to card,HealthEnv,vaccination
+ch_rotav2_card,Rotavirus 2nd dose vaccination according to card,Rotavirus 2nd dose vaccination according to card,HealthEnv,vaccination
+ch_rotav3_card,Rotavirus 3rd dose vaccination according to card,Rotavirus 3rd dose vaccination according to card,HealthEnv,vaccination
+ch_meas_either,Measles vaccination according to either source,Measles vaccination according to either source,HealthEnv,vaccination
+ch_meas_moth,Measles vaccination according to mother,Measles vaccination according to mother,HealthEnv,vaccination
+ch_meas_card,Measles vaccination according to card,Measles vaccination according to card,HealthEnv,vaccination
+ch_allvac_either,All basic vaccinations according to either source,All basic vaccinations according to either source,HealthEnv,vaccination
+ch_allvac_moth,All basic vaccinations according to mother,All basic vaccinations according to mother,HealthEnv,vaccination
+ch_allvac_card,All basic vaccinations according to card,All basic vaccinations according to card,HealthEnv,vaccination
+ch_novac_either,No vaccinations according to either source,No vaccinations according to either source,HealthEnv,vaccination
+ch_novac_moth,No vaccinations according to mother,No vaccinations according to mother,HealthEnv,vaccination
+ch_novac_card,No vaccinations according to card,No vaccinations according to card,HealthEnv,vaccination
+ch_card_ever_had,Ever had a vaccination card,Ever had a vaccination card,HealthEnv,vaccination
+ch_card_seen,Vaccination card seen,Vaccination card seen,HealthEnv,vaccination
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_dispose,How child's stool was disposed among youngest children under age 2 living with mother,How child's stool was disposed among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_safe,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_safe,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,HealthEnv,toilet
+ch_stool_safe,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,Child's stool was disposed of appropriately among youngest children under age 2 living with mother,HealthEnv,toilet
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_children_under12,Number of children under 12 years old,Number of children under 12 years old,Demographic,familyStructure
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel,type of cooking fuel,type of cooking fuel,Demographic,cookingFuel
+dm_cooking_fuel_traditional,using traditional cooking fuel,using traditional cooking fuel,Demographic,cookingFuel
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_health,Decides on own health care,Decides on own health care,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_hhpurch,Decides on large household purchases,Decides on large household purchases,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_visits,Decides on visits to family or relatives,Decides on visits to family or relatives,Demographic,womenEmp
+dm_decide_health_self,Decides on own health care either alone or jointly with partner,Decides on own health care either alone or jointly with partner,Demographic,womenEmp
+dm_decide_health_self,Decides on own health care either alone or jointly with partner,Decides on own health care either alone or jointly with partner,Demographic,womenEmp
+dm_decide_hhpurch_self,Decides on large household purchases either alone or jointly with partner,Decides on large household purchases either alone or jointly with partner,Demographic,womenEmp
+dm_decide_hhpurch_self,Decides on large household purchases either alone or jointly with partner,Decides on large household purchases either alone or jointly with partner,Demographic,womenEmp
+dm_decide_visits_self,Decides on visits to family or relatives either alone or jointly with partner,Decides on visits to family or relatives either alone or jointly with partner,Demographic,womenEmp
+dm_decide_visits_self,Decides on visits to family or relatives either alone or jointly with partner,Decides on visits to family or relatives either alone or jointly with partner,Demographic,womenEmp
+dm_decide_all,"Decides on all three: health, purchases, and visits  either alone or jointly with partner","Decides on all three: health, purchases, and visits  either alone or jointly with partner",Demographic,womenEmp
+dm_decide_all,"Decides on all three: health, purchases, and visits  either alone or jointly with partner","Decides on all three: health, purchases, and visits  either alone or jointly with partner",Demographic,womenEmp
+dm_decide_none,Does not decide on any of the three decisions either alone or jointly with partner,Does not decide on any of the three decisions either alone or jointly with partner,Demographic,womenEmp
+dm_decide_none,Does not decide on any of the three decisions either alone or jointly with partner,Does not decide on any of the three decisions either alone or jointly with partner,Demographic,womenEmp
+dm_dvjustify_burn,Agree that husband is justified in hitting or beating his wife if she burns food,Agree that husband is justified in hitting or beating his wife if she burns food,Demographic,womenEmp
+dm_dvjustify_argue,Agree that husband is justified in hitting or beating his wife if she argues with him,Agree that husband is justified in hitting or beating his wife if she argues with him,Demographic,womenEmp
+dm_dvjustify_goout,Agree that husband is justified in hitting or beating his wife if she goes out without telling him,Agree that husband is justified in hitting or beating his wife if she goes out without telling him,Demographic,womenEmp
+dm_dvjustify_neglect,Agree that husband is justified in hitting or beating his wife if she neglects the children,Agree that husband is justified in hitting or beating his wife if she neglects the children,Demographic,womenEmp
+dm_dvjustify_refusesex,Agree that husband is justified in hitting or beating his wife if she refuses to have sexual intercourse with him,Agree that husband is justified in hitting or beating his wife if she refuses to have sexual intercourse with him,Demographic,womenEmp
+dm_dvjustify_onereas,Agree that husband is justified in hitting or beating his wife for at least one of the reasons,Agree that husband is justified in hitting or beating his wife for at least one of the reasons,Demographic,womenEmp
+dm_justify_refusesex,Believe a woman is justified to refuse sex with her husband if she knows he's having sex with other women,Believe a woman is justified to refuse sex with her husband if she knows he's having sex with other women,Demographic,womenEmp
+dm_justify_cond,Believe a women is justified in asking that her husband to use a condom if she knows that he has an STI,Believe a women is justified in asking that her husband to use a condom if she knows that he has an STI,Demographic,womenEmp
+dm_justify_cond,Believe a women is justified in asking that her husband to use a condom if she knows that he has an STI,Believe a women is justified in asking that her husband to use a condom if she knows that he has an STI,Demographic,womenEmp
+dm_havesay_refusesex,Can say no to their husband if they do not want to have sexual intercourse,Can say no to their husband if they do not want to have sexual intercourse,Demographic,womenEmp
+dm_havesay_refusesex,Can say no to their husband if they do not want to have sexual intercourse,Can say no to their husband if they do not want to have sexual intercourse,Demographic,womenEmp
+dm_havesay_condom,Can ask their husband to use a condom,Can ask their husband to use a condom,Demographic,womenEmp
+dm_havesay_condom,Can ask their husband to use a condom,Can ask their husband to use a condom,Demographic,womenEmp
+dm_num_decide,Number of decisions made either alone or jointly with husband among women currently in a union,Number of decisions made either alone or jointly with husband among women currently in a union,Demographic,womenEmp
+dm_num_decide,Number of decisions made either alone or jointly with husband among women currently in a union,Number of decisions made either alone or jointly with husband among women currently in a union,Demographic,womenEmp
+dm_num_decide,Number of decisions made either alone or jointly with husband among women currently in a union,Number of decisions made either alone or jointly with husband among women currently in a union,Demographic,womenEmp
+dm_num_decide,Number of decisions made either alone or jointly with husband among women currently in a union,Number of decisions made either alone or jointly with husband among women currently in a union,Demographic,womenEmp
+dm_num_decide,Number of decisions made either alone or jointly with husband among women currently in a union,Number of decisions made either alone or jointly with husband among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_num_justifydv,Number of reasons for which wife beating is justified among women currently in a union,Number of reasons for which wife beating is justified among women currently in a union,Demographic,womenEmp
+dm_rural,living in rural area,living in rural area,Demographic,livingPlace
+dm_town,living in small town,living in small town,Demographic,livingPlace
+dm_city,living in medium city,living in medium city,Demographic,livingPlace
+dm_capital,living in capital city,living in capital city,Demographic,livingPlace
+dm_poorest,poorest wealth quintile,poorest wealth quintile,Demographic,wealthy
+dm_poorer,poorer wealth quintile,poorer wealth quintile,Demographic,wealthy
+dm_middle,middle wealth quintile,middle wealth quintile,Demographic,wealthy
+dm_richer,richer wealth quintile,richer wealth quintile,Demographic,wealthy
+dm_richest,richest wealth quintile,richest wealth quintile,Demographic,wealthy
+dm_weath_index,wealth index (normalized score),wealth index (normalized score),Demographic,wealthy
+dm_shared_toilet,shared toilet(10 or more HH),shared toilet(10 or more HH),Demographic,toilet
+dm_shared_toilet,shared toilet(10 or more HH),shared toilet(10 or more HH),Demographic,toilet
+dm_ag_land_ha,agricultural land (hectare),agricultural land (hectare),Demographic,agri-property
+dm_cooking_house,cooking inside house,cooking inside house,Demographic,cookingPlace
+dm_cooking_house,cooking inside house,cooking inside house,Demographic,cookingPlace
+dm_cooking_outdoor,cooking outdoor,cooking outdoor,Demographic,cookingPlace
+dm_cooking_outdoor,cooking outdoor,cooking outdoor,Demographic,cookingPlace
+dm_cooking_separate,cooking in separate building,cooking in separate building,Demographic,cookingPlace
+dm_cooking_separate,cooking in separate building,cooking in separate building,Demographic,cookingPlace
+dm_cattle_own,owns cattle,owns cattle,Demographic,agri-property
+dm_goat_own,owns goats,owns goats,Demographic,agri-property
+dm_sheep_own,owns sheep,owns sheep,Demographic,agri-property
+dm_poultry_own,owns poultry,owns poultry,Demographic,agri-property
+dm_refrigerator,owns refrigerator,owns refrigerator,Demographic,houseProperty
+dm_refrigerator,owns refrigerator,owns refrigerator,Demographic,houseProperty
+dm_female_headed,female headed household,female headed household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+dm_age_of_HH_head,Age of head of household,Age of head of household,Demographic,familyStructure
+cluster_id,year adjusted cluster ID,year adjusted cluster ID,NA,NA
+strata_id,year adjusted strata ID,year adjusted strata ID,NA,NA
+sampling_weight,sampling weight (v005 / 1000000),sampling weight (v005 / 1000000),NA,NA
+state_id,ID of State,ID of State,NA,NA
+state,State Name,State Name,NA,NA
+year_treated,Year Treated (as text),Year Treated (as text),NA,NA
+treatment_start,NA,NA,NA,NA
+treated_status,Treated Status in four category,Treated Status in four category,NA,NA
+time_period,Treatment status at given year,Treatment status at given year,NA,NA
+treated_ever,"Treated Group (1 = Yes, 0 = No)","Treated Group (1 = Yes, 0 = No)",NA,NA
+treated,"Treated Status at given timing (1 = Treated, 0 = Not Treated)","Treated Status at given timing (1 = Treated, 0 = Not Treated)",NA,NA
+treatment_cohort,Treatment Cohort in three category,Treatment Cohort in three category,NA,NA
+relative_time,Relative Time (years since treatment),Relative Time (years since treatment),NA,NA
+post_treatment,Post Treatment Period,Post Treatment Period,NA,NA
+group_summary,status of treatment at given year,status of treatment at given year,NA,NA

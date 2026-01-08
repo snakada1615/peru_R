@@ -1,0 +1,25 @@
+# R の履歴・セッション
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+
+# ユーザー依存の設定
+.Ruserdata
+
+# RStudio のプロジェクト設定（ユーザ別）
+.Rproj.user/
+
+# knitr / rmarkdown キャッシュ
+*_cache/
+cache/
+
+# Rmd 一時ファイル
+*.utf8.md
+*.knit.md
+
+# R 環境変数（必要ならバージョン管理しない）
+.Renviron
+
+# RStudio Connect 関連
+rsconnect/

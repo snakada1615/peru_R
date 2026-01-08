@@ -185,6 +185,11 @@ table(merged_df$treated_status, merged_df$year, useNA = "ifany")
 # 記述統計用の組み合わせを確認
 table(merged_df$group_summary, merged_df$year, useNA = "ifany")
 
+# caseid, year, bidxでデータが一意となるようフィルター適用
+merged_df <- merged_df %>%
+  group_by(caseid, year, bidx) %>%
+  slice_min(order_by = age, with_ties = FALSE) %>%
+  ungroup()
 
 # 結合したデータフレームを保存
 print(sprintf("saving all data"))

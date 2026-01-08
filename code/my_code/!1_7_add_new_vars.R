@@ -138,7 +138,14 @@ goAnalysis <- function(year){
       dm_poultry_own = ifelse(hv246g > 0 & hv246g < 98, 1, 0), # 鶏飼育ダミー
       dm_refrigerator = ifelse(var_refrigerator == 1, 1, 0), # 冷蔵庫所有ダミー
       dm_female_headed = ifelse(hv219 == 2, 1, 0), # 女性世帯主ダミー
-      dm_age_of_HH_head = hv220, # 世帯主の年齢
+      dm_age_of_HH_head = ifelse(hv220 < 20, 1, 
+                          ifelse(hv220 >= 20 & hv220 < 30, 2, 
+                          ifelse(hv220 >= 30 & hv220 < 40, 3,
+                          ifelse(hv220 >= 40 & hv220 < 50, 4,
+                          ifelse(hv220 >= 50 & hv220 < 60, 5,
+                          ifelse(hv220 >= 60 & hv220 < 70, 6,
+                          ifelse(hv220 >= 70 & hv220 < 80, 7,
+                          ifelse(hv220 >= 80, 8, NA)))))))), # 世帯主の年齢カテゴリ変数
     ) %>%
     mutate(year = year) # 年を追加
   
@@ -214,8 +221,14 @@ goAnalysis <- function(year){
       dm_cattle_own=c("Yes (owns cattle)"=1,"No (does not own cattle)"=0),
       dm_goat_own=c("Yes (owns goats)"=1,"No (does not own goats)"=0),
       dm_sheep_own=c("Yes (owns sheep)"=1,"No (does not own sheep)"=0),
-      dm_poultry_own=c("Yes (owns poultry)"=1,"No (does not own poultry)"=0)
+      dm_poultry_own=c("Yes (owns poultry)"=1,"No (does not own poultry)"=0),
+      dm_refrigerator=c("Yes" = 1, "No" = 0),
+      dm_female_headed=c("Yes" = 1, "No" = 0),
+      dm_age_of_HH_head = c(
+        "10s"=1, "20s"=2, "30s"=3, "40s"=4, 
+        "50s"=5, "60s"=6, "70s"=7, "80+"=8
       )
+    )
 
   print(sprintf("%s年：ファイルを保存します", yr))
   output_file_name <- "DMdata_dm.dta"

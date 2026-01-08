@@ -1,0 +1,39 @@
+私はPeru DHSのデータを用いて、CRECERという栄養改善プログラムが①多様な分野からの介入の実現、②stuntingの削減に与えた影響を確認したいと考えています
+
+(目的変数)
+haz: Height for age Z score
+stunted: Set 1 if HAZ<-2, else 0
+(独立変数)
+(A)食事
+Food_adeq: set 1 if HH satisfy all three indicators below, else 0
+MMF: set 1 if child satisfied minimum meal frequency, else 0
+Food4: set 1 if child satisfied minimum dietary diversity, else 0
+MAD: Set if child satisfy above two criteria
+（B)保健サービス
+Antenatal4: Set 1 if more than four antenatal visit
+Deliver_facility: Set 1 for facility delivery
+Eibf: Set 1 for early initiation of BF
+（C)水衛生
+Imp_water: Set 1 if HH has access to improved drinking water
+Imp_toilet: Set 1 if HH has access to improved toilet
+Full_vac: Set 1 if child complete required vaccination
+(D)コントロール変数
+mother_edu: Grade completed by mother
+wealth_index: HH wealth quantile
+Urban: HH living in urban, set 1 otherwise
+LSU: Livestock unit
+farmland: Size of farmland
+(E) 介入のタイミングとデータ
+-　25の州に対して、６州のみで介入実施
+-　介入のタイミングは最初の３州が2009年、次の３州が2011年
+-　データはPeru DHSの2005, 2008, 2009, 2010, 2011, 2012の6セット
+-　各年のデータはパネルではなく、repeated cross section
+-　調査におけるサンプリング設計は、クラスターランダムサンプリングを適用
+
+
+適用する方法
+(1) PSM各種コントロール変数を用いて、政策対象州と非対称州の間でマッチングを行い、政策効果を把握する。
+(2) さらに可能であればDIDを用いてPSP＊DIDによる製作効果を評価する
+まずは(1)の手法について、具体的にどう進めれば良いのか解説してください。
+上に挙げている変数は現時点でものであり、DHSやその他統計のデータが活用できれば、追加も検討したいと考えています
+

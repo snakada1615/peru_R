@@ -1,0 +1,304 @@
+==================================================
+年別PSM + Staggered DID 統合分析
+==================================================
+
+=== 年別PSMマッチング実施 ===
+
+--- Year 2005 ---
+処理群: 276 対照群: 924 
+マッチング成功: 552 observations
+最大標準化平均差: 0.15 
+
+--- Year 2008 ---
+処理群: 276 対照群: 924 
+マッチング成功: 552 observations
+最大標準化平均差: 0.135 
+
+--- Year 2009 ---
+処理群: 263 対照群: 814 
+マッチング成功: 494 observations
+最大標準化平均差: 0.133 
+
+--- Year 2010 ---
+処理群: 247 対照群: 817 
+マッチング成功: 446 observations
+最大標準化平均差: 0.072 
+
+--- Year 2011 ---
+処理群: 221 対照群: 808 
+マッチング成功: 388 observations
+最大標準化平均差: 0.084 
+
+--- Year 2012 ---
+処理群: 260 対照群: 844 
+マッチング成功: 476 observations
+最大標準化平均差: 0.127 
+
+=== 年別PSM完了 ===
+成功した年数: 6 
+=== 年別PSMバランス確認 ===
+  year n_vars max_std_diff mean_std_diff vars_over_01
+1 2005      9   0.15048232    0.04732889            1
+2 2008      9   0.13543408    0.05327168            1
+3 2009      9   0.13295245    0.05127945            1
+4 2010      9   0.07245089    0.02744089            0
+5 2011      9   0.08352300    0.03310209            0
+6 2012      9   0.12651592    0.04522895            2
+
+全体バランス評価:
+  years_successful avg_max_std_diff years_good_balance
+1                6        0.1168931                  2
+=== 年別マッチング結果の統合 ===
+統合後データ構造:
+総観測数: 2908 
+年数: 6 
+州数: 25 
+
+年別観測数:
+
+2005 2008 2009 2010 2011 2012 
+ 552  552  494  446  388  476 
+
+処理群別観測数（年次別）:
+# A tibble: 6 × 4
+   year `Early treated (2009)` `Late treated (2011)` `Never treated`
+  <dbl>                  <int>                 <int>           <int>
+1  2005                    146                   130             276
+2  2008                    146                   130             276
+3  2009                    119                   128             247
+4  2010                     98                   125             223
+5  2011                     87                   107             194
+6  2012                    105                   133             238
+=== 年別PSM後のStaggered DID ===
+CS DID用データ:
+観測数: 2908 
+ID数: 2908 
+
+gvar分布:
+
+   0 2009 2011 
+1454  701  753 
+
+gvar × year クロス表:
+      
+       2005 2008 2009 2010 2011 2012  Sum
+  0     276  276  247  223  194  238 1454
+  2009  146  146  119   98   87  105  701
+  2011  130  130  128  125  107  133  753
+  Sum   552  552  494  446  388  476 2908
+HAZ Score - Group-Time ATT成功
+
+Call:
+att_gt(yname = "outcome_haz", tname = "year_num", idname = "id", 
+    gname = "gvar_num", data = cs_data, panel = FALSE, control_group = "nevertreated", 
+    anticipation = 0, weightsname = "combined_weight_yearly", 
+    alp = 0.05, bstrap = TRUE, biters = 250, clustervars = "cluster_str", 
+    print_details = FALSE)
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+Group-Time Average Treatment Effects:
+ Group Time ATT(g,t) Std. Error [95% Simult.  Conf. Band] 
+  2009 2008  -0.0526     0.2509       -0.7478      0.6427 
+  2009 2009   0.0434     0.2534       -0.6587      0.7455 
+  2009 2010  -0.1085     0.2220       -0.7236      0.5066 
+  2009 2011  -0.3142     0.2400       -0.9791      0.3507 
+  2009 2012   0.1544     0.2218       -0.4601      0.7689 
+  2011 2008  -0.0440     0.2207       -0.6555      0.5675 
+  2011 2009   0.2709     0.2495       -0.4203      0.9621 
+  2011 2010   0.0161     0.2412       -0.6522      0.6843 
+  2011 2011  -0.1890     0.2381       -0.8486      0.4706 
+  2011 2012  -0.0179     0.2522       -0.7165      0.6808 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+P-value for pre-test of parallel trends assumption:  0.49609
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+Stunting - Group-Time ATT成功
+
+Call:
+att_gt(yname = "outcome_stunted", tname = "year_num", idname = "id", 
+    gname = "gvar_num", data = cs_data, panel = FALSE, control_group = "nevertreated", 
+    anticipation = 0, weightsname = "combined_weight_yearly", 
+    alp = 0.05, bstrap = TRUE, biters = 250, clustervars = "cluster_str", 
+    print_details = FALSE)
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+Group-Time Average Treatment Effects:
+ Group Time ATT(g,t) Std. Error [95% Simult.  Conf. Band] 
+  2009 2008   0.0179     0.0932       -0.2449      0.2808 
+  2009 2009  -0.0813     0.0854       -0.3222      0.1597 
+  2009 2010   0.0018     0.0940       -0.2633      0.2669 
+  2009 2011   0.0999     0.0946       -0.1669      0.3667 
+  2009 2012  -0.0996     0.1018       -0.3867      0.1875 
+  2011 2008   0.0089     0.0984       -0.2687      0.2864 
+  2011 2009  -0.1250     0.1016       -0.4117      0.1616 
+  2011 2010  -0.0419     0.0923       -0.3021      0.2184 
+  2011 2011   0.1082     0.0987       -0.1702      0.3867 
+  2011 2012   0.0738     0.0970       -0.1996      0.3472 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+P-value for pre-test of parallel trends assumption:  0.22779
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+=== Overall Average Treatment Effect ===
+HAZ Score:
+
+Call:
+aggte(MP = cs_result_haz, type = "simple")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+    ATT    Std. Error     [ 95%  Conf. Int.] 
+ -0.077        0.1374    -0.3462      0.1922 
+
+
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+Stunting Rate:
+
+Call:
+aggte(MP = cs_result_stunted, type = "simple")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+   ATT    Std. Error     [ 95%  Conf. Int.] 
+ 0.029         0.049     -0.067      0.1251 
+
+
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+=== Group-specific ATT ===
+HAZ Score:
+
+Call:
+aggte(MP = cs_result_haz, type = "group")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+Overall summary of ATT's based on group/cohort aggregation:  
+     ATT    Std. Error     [ 95%  Conf. Int.] 
+ -0.0851        0.1566    -0.3921      0.2219 
+
+
+Group Effects:
+ Group Estimate Std. Error [95% Simult.  Conf. Band] 
+  2009  -0.0562     0.1979       -0.4974      0.3850 
+  2011  -0.1034     0.2178       -0.5891      0.3823 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+Stunting Rate:
+
+Call:
+aggte(MP = cs_result_stunted, type = "group")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+Overall summary of ATT's based on group/cohort aggregation:  
+   ATT    Std. Error     [ 95%  Conf. Int.] 
+ 0.048        0.0576    -0.0649      0.1609 
+
+
+Group Effects:
+ Group Estimate Std. Error [95% Simult.  Conf. Band] 
+  2009  -0.0198     0.0678       -0.1802      0.1406 
+  2011   0.0910     0.0859       -0.1122      0.2942 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+=== Event Study ===
+HAZ Score:
+
+Call:
+aggte(MP = cs_result_haz, type = "dynamic")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+Overall summary of ATT's based on event-study/dynamic aggregation:  
+     ATT    Std. Error     [ 95%  Conf. Int.] 
+ -0.0779        0.1599    -0.3913      0.2354 
+
+
+Dynamic Effects:
+ Event time Estimate Std. Error [95% Simult.  Conf. Band] 
+         -3  -0.0440     0.2165       -0.6575      0.5695 
+         -2   0.2709     0.2305       -0.3823      0.9240 
+         -1  -0.0106     0.1686       -0.4881      0.4670 
+          0  -0.0988     0.1583       -0.5473      0.3497 
+          1  -0.0530     0.1293       -0.4194      0.3133 
+          2  -0.3142     0.2366       -0.9846      0.3562 
+          3   0.1544     0.2260       -0.4860      0.7948 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+Stunting Rate:
+
+Call:
+aggte(MP = cs_result_stunted, type = "dynamic")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. <https://doi.org/10.1016/j.jeconom.2020.12.001>, <https://arxiv.org/abs/1803.09015> 
+
+
+Overall summary of ATT's based on event-study/dynamic aggregation:  
+    ATT    Std. Error     [ 95%  Conf. Int.] 
+ 0.0202        0.0535    -0.0846       0.125 
+
+
+Dynamic Effects:
+ Event time Estimate Std. Error [95% Simult.  Conf. Band] 
+         -3   0.0089     0.0846       -0.2213      0.2391 
+         -2  -0.1250     0.0860       -0.3590      0.1089 
+         -1  -0.0187     0.0645       -0.1941      0.1567 
+          0   0.0347     0.0838       -0.1934      0.2628 
+          1   0.0458     0.0597       -0.1167      0.2083 
+          2   0.0999     0.0927       -0.1523      0.3521 
+          3  -0.0996     0.1002       -0.3723      0.1732 
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust
+NULL
+
+==================================================
+分析完了 - 主要結果
+==================================================
+1. 成功した年別PSM: 6 年
+2. 総サンプルサイズ: 2908 
+3. Overall ATT (HAZ): -0.077  (SE: 0.1374 )
+4. Overall ATT (Stunting): 0.029  (SE: 0.049 )
