@@ -11,3 +11,5 @@ dup_rows <- temp %>%
 
 # データフレーム df を data.csv に保存（行名はつけずに出力）
 write.csv(dup_rows, file = "dup_rows.csv", row.names = FALSE)
+
+print("hello world")

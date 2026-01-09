@@ -47,6 +47,7 @@ chap <- "Chap11_NT"
 # year <- c("2012")
 # loopを回す場合
 year <- c("2005", "2008", "2009", "2010", "2011", "2012")
+year <- c("2005")
 
 # 指定したルートフォルダ以下に存在するすべてのDHSファイル名の取得（-> dhsFiles）
 source("getDHSfiles.R")
